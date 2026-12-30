@@ -1,0 +1,27 @@
+CREATE OR REPLACE VIEW human_resources.vw_department_performance AS
+SELECT department, COUNT(*) AS nb_lignes_controlees,
+       COUNT(DISTINCT empid) AS nb_employes,
+       SUM(grosspay) AS masse_salariale_brute,
+       SUM(netpay) AS masse_salariale_nette,
+       SUM(deduction) AS total_deductions,
+       SUM(salaire_brut_conforme) AS masse_salariale_conforme,
+       ROUND(AVG(grosspay),2) AS salaire_brut_moyen,
+       ROUND(AVG(netpay),2) AS salaire_net_moyen,
+       MIN(grosspay) AS salaire_brut_min, MAX(grosspay) AS salaire_brut_max,
+       ROUND(AVG(age),1) AS age_moyen,
+       ROUND(AVG(tenureinorginmonths)/12.0,1) AS anciennete_moyenne_annees,
+       SUM(flag_conforme) AS nb_lignes_conformes,
+       SUM(flag_anomalie) AS nb_anomalies,
+       ROUND(100e0 * SUM(flag_conforme)/COUNT(*),2) AS taux_conformite_pct,
+       ROUND(100e0 * SUM(flag_anomalie)/COUNT(*),2) AS taux_anomalies_pct,
+       COUNT_IF(code_dq='DQ01') AS dq01, COUNT_IF(code_dq='DQ02') AS dq02,
+       COUNT_IF(code_dq='DQ03') AS dq03, COUNT_IF(code_dq='DQ04') AS dq04,
+       COUNT_IF(code_dq='DQ05') AS dq05,
+       COUNT_IF(dimension_dq='Complétude') AS nb_anomalies_completude,
+       COUNT_IF(dimension_dq='Cohérence') AS nb_anomalies_coherence,
+       SUM(montant_anomalie) AS montant_ecarts_absolus,
+       MAX(montant_anomalie) AS ecart_maximum,
+       COUNT(grosspay) AS nb_salaires_bruts_renseignes,
+       COUNT(netpay) AS nb_salaires_nets_renseignes
+FROM human_resources.vw_salary_data_quality
+GROUP BY department;

@@ -1,0 +1,4 @@
+{
+  "Name": "salary_data",
+  "Description": "Jeu de données de référence du lab RH regroupant les informations\nindividuelles, organisationnelles et salariales des collaborateurs.\n\nIl permet d'analyser les effectifs, la masse salariale, les déductions,\nles rémunérations moyennes et l'ancienneté par département.\n\nSource : fichier CSV stocké dans Amazon S3.\nGranularité : une ligne par enregistrement salarial.\nDomaine métier : Ressources humaines.\nSous-domaine : Rémunération et paie.\nConfidentialité proposée : Restreint.\n\nLes contrôles de complétude et de cohérence salariale sont\ncentralisés dans la vue Athena vw_salary_data_quality.\n\nLes indicateurs agrégés par département sont disponibles dans\nla vue vw_department_performance.\n\nLa devise, la période de référence et la fréquence de mise à jour\nrestent à confirmer."
+}

@@ -1,0 +1,20 @@
+{
+  "glossaire": "Paie RH Lab",
+  "formulaire": "PaieRHV1",
+  "domaine": "Ressources humaines",
+  "termes": {
+    "empid": "Identifiant salarié",
+    "name": "Nom du salarié",
+    "gender": "Genre déclaré",
+    "dateofbirth": "Date de naissance",
+    "age": "Âge déclaré",
+    "joindate": "Date d’embauche",
+    "tenureinorginmonths": "Ancienneté en mois",
+    "grosspay": "Salaire brut",
+    "netpay": "Salaire net",
+    "deduction": "Montant des déductions",
+    "deductionpercentage": "Taux de déduction",
+    "jobtitle": "Intitulé du poste",
+    "department": "Département de rattachement"
+  }
+}

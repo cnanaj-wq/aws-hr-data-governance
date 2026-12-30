@@ -1,0 +1,14 @@
+champ,type_glue,classification,definition
+empid,string,Restreint,Identifiant salarié conservé en texte
+name,string,Restreint,Nom du salarié
+gender,string,Restreint,Genre déclaré dans la source
+dateofbirth,string,Restreint,Date de naissance au format AAAA-MM-JJ
+age,int,Restreint,Âge fourni à la date de référence à confirmer
+joindate,string,Restreint,Date d’entrée au format AAAA-MM-JJ
+tenureinorginmonths,int,Restreint,Ancienneté en mois
+grosspay,double,Restreint,Montant brut avant déductions
+netpay,double,Restreint,Montant net enregistré
+deduction,double,Restreint,Déductions appliquées au brut
+deductionpercentage,double,Restreint,Pourcentage fourni par la source
+jobtitle,string,Interne,Intitulé du poste
+department,string,Interne,Département de rattachement

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.csv
+!catalog/champs.csv
+*.xlsx
+*.parquet
+*.log
+*.tfstate*
+.terraform/
+*.tfvars*
+.env*
+.aws/
+*.pem
+local/
+exports/
