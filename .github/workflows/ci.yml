@@ -1,14 +1,26 @@
 name: Tests RH
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+
 jobs:
   test:
+    name: Tests RH hors ligne
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AWS_EC2_METADATA_DISABLED: "true"
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements-dev.txt
-      - run: python -m unittest discover -s tests -v
+          python-version: "3.12"
+      - name: Installer les dépendances
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Tester le catalogue, les vues Glue, SPICE et la publication
+        run: python tools/tests_rh.py

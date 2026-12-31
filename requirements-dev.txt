@@ -1,2 +1,3 @@
 duckdb>=1.4,<3
-boto3
+-r glue_vues/requirements.txt
+-r quick_spice/requirements.txt

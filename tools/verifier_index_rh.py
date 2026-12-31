@@ -26,6 +26,20 @@ def controle(nom, contenu):
         return "format à examiner"
     if re.search(rb"(?:AKIA|ASIA)[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:empid,na" rb"me,gender,dateofbirth,age,joindate)",contenu):
         return "signature sensible"
+    # Exemptions exactes des seules valeurs fictives des deux suites hors ligne.
+    fixtures = {
+        "glue_vues/tests_vues.py": b"test-bucket",
+        "quick_spice/tests.py": b"example",
+    }
+    if nom in fixtures:
+        contenu = contenu.replace(b"s3://" + fixtures[nom] + b"/", b"__S3_TEST__/")
+        contenu = contenu.replace(b"123456" + b"789012", b"__COMPTE_TEST__")
+    if re.search(rb"(?<![0-9])[0-9]{12}(?![0-9])", contenu):
+        return "identifiant numérique à douze chiffres à examiner"
+    if re.search(rb"(?:arn:aws:s3:::|s3://)[a-z0-9][a-z0-9.-]{2,62}(?=[/\"'\s]|$)", contenu):
+        return "nom de bucket S3 en clair"
+    if re.search(rb"(?i)\b[a-z0-9-]+-athena-[0-9a-f]{12,}\b", contenu):
+        return "nom de bucket Athena à examiner"
     if not contenu.strip() and p.name != "__init__.py":
         return "vide"
 
