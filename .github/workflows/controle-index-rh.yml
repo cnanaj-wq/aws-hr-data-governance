@@ -1,0 +1,12 @@
+name: Contrôle des fichiers RH
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  index-rh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/verifier_index_rh.py

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img"><title>Du fichier de paie à la vue par département</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#587187"/></marker></defs>
+<rect x="0" y="0" width="1200" height="650" rx="0" fill="#F3F7FA" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="133" rx="0" fill="#102941" stroke="none" stroke-width="2"/>
+<text x="38" y="34" font-family="Arial, sans-serif" font-size="16" fill="#70E3CE" font-weight="700" text-anchor="start">AWS   /   GOUVERNANCE RH                                     01    /    LAB</text>
+<text x="38" y="78" font-family="Arial, sans-serif" font-size="34" fill="white" font-weight="700" text-anchor="start">Du fichier de paie à la vue par département</text>
+<text x="38" y="111" font-family="Arial, sans-serif" font-size="19" fill="#D6E4F0" font-weight="400" text-anchor="start">Le catalogue décrit les données. Athena exécute les contrôles et les agrégations.</text>
+<rect x="36" y="167" width="285" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="56" y="198" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">01   AMAZON S3</text>
+<text x="56" y="234" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">Fichier de paie</text>
+<text x="56" y="266" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">CSV · 13 colonnes</text>
+<rect x="373" y="167" width="455" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="393" y="198" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">02   ATHENA  /  TABLE EXTERNE</text>
+<text x="393" y="234" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">human_resources.salary_data</text>
+<text x="393" y="266" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Lecture du CSV via OpenCSVSerde</text>
+<rect x="373" y="340" width="455" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="393" y="371" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">03   ATHENA  /  CONTRÔLES</text>
+<text x="393" y="407" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">vw_salary_data_quality</text>
+<text x="393" y="439" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Une ligne par enregistrement de paie</text>
+<rect x="373" y="513" width="455" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="393" y="544" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">04   ATHENA  /  AGRÉGATION</text>
+<text x="393" y="580" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">vw_department_performance</text>
+<text x="393" y="612" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">28 colonnes · une ligne par département</text>
+<rect x="880" y="513" width="284" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="900" y="544" font-family="Arial, sans-serif" font-size="16" fill="#2059AB" font-weight="700" text-anchor="start">05   QUICK SIGHT</text>
+<text x="900" y="580" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">DS_HR_PERFORMANCE</text>
+<text x="900" y="612" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Aperçu de 154 lignes</text>
+<rect x="880" y="167" width="284" height="180" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="900" y="198" font-family="Arial, sans-serif" font-size="16" fill="#2059AB" font-weight="700" text-anchor="start">CATALOGUE</text>
+<text x="900" y="234" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">AWS Glue</text>
+<text x="900" y="266" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Glossaire et formulaires</text>
+<text x="900" y="291" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">13 colonnes documentées</text>
+<text x="900" y="316" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Dépendances déclarées</text>
+<rect x="36" y="340" width="285" height="157" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="56" y="371" font-family="Arial, sans-serif" font-size="16" fill="#2059AB" font-weight="700" text-anchor="start">ACCÈS TECHNIQUE</text>
+<text x="56" y="407" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">Rôle QuickSight</text>
+<text x="56" y="439" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Lecture S3 pour Athena</text>
+<text x="56" y="464" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Aperçu fonctionnel</text>
+<text x="38" y="552" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">SPICE</text>
+<text x="38" y="585" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Import complet à vérifier</text>
+<path d="M321 230H372" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M601 295V339" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M601 468V512" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M828 577H879" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M880 230H829" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M178 340V296" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+</svg>

@@ -1,50 +1,144 @@
-# AWS RH | Qualité des données salariales
+# AWS RH · Qualité et gouvernance de la paie
 
-Ce lab prolonge le projet Terraform du bootcamp. Il utilise la table externe existante human_resources.salary_data. Aucun déploiement Terraform ni transfert de CSV ne fait partie de ce dépôt.
+[![Tests RH](https://github.com/cnanaj-wq/aws-hr-data-governance/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cnanaj-wq/aws-hr-data-governance/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-235A92)
+![Amazon Athena](https://img.shields.io/badge/Amazon-Athena-623B9F)
+![AWS Glue](https://img.shields.io/badge/AWS-Glue-006E66)
+![QuickSight SPICE](https://img.shields.io/badge/QuickSight-SPICE-165277)
 
-## 1. Préparer VS Code sous Windows
+**Avant de présenter une masse salariale en comité de direction, comment vérifier les chiffres et retrouver l’origine d’un écart ?**
 
-Ouvrir le dossier du projet dans VS Code, installer l’extension Python de Microsoft, puis ouvrir le terminal PowerShell. Utiliser Python 3.12, Git et AWS CLI v2 avec le profil du lab.
+[Résultats](#résultats) · [Architecture](#architecture-du-lab) · [Contrôles](#contrôles-de-paie) · [Cible](#architecture-cible) · [Exécution](#exécution)
 
-```powershell
-git init -b main
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+## Contexte
+
+Le fichier de paie du lab regroupe des informations individuelles, le département de rattachement et les montants versés. Un total cohérent peut masquer deux erreurs qui se compensent. Par exemple, un net supérieur de 20 au montant attendu dans un département et un net inférieur de 20 dans un autre donnent un écart global nul. Le cumul des écarts absolus révèle pourtant 40 à examiner.
+
+Le projet contrôle chaque enregistrement dans Amazon Athena avant de calculer les indicateurs par département. AWS Glue documente les champs et leurs dépendances. QuickSight exploite la vue agrégée pour le pilotage RH.
+
+## Besoin métier
+
+| Utilisateur | Décision à prendre | Indicateur ou preuve |
+|---|---|---|
+| Direction RH | Quels départements examiner en priorité ? | Volume d’anomalies, taux de conformité et montant cumulé des écarts absolus |
+| Gestionnaire de paie habilité | Quelle donnée faut-il corriger ? | Code DQ, net attendu, net déclaré, écart signé et fichier source |
+| Référent BI | Peut-on diffuser les chiffres ? | Rapprochement des volumes, cohérence des compteurs et contrôle des accès |
+| Responsable des données | Qui utilise le champ et que signifie-t-il ? | Définition, classification, terme métier et dépendances dans Glue |
+
+## Résultats
+
+| Périmètre | Observation | Lecture métier |
+|---|---|---|
+| Catalogue Glue | **13 colonnes sur 13** associées à un terme et à un formulaire | 11 champs classés « Restreint » et 2 « Interne » |
+| Synchronisation Python | **0 opération prévue** après réexécution | Les métadonnées relues correspondent à la configuration du lab |
+| Athena | **2 vues** de 24 et 28 colonnes | Le détail qualifié alimente la synthèse par département |
+| QuickSight | **154 lignes** dans l’aperçu de `DS_HR_PERFORMANCE` | L’accès à la vue agrégée fonctionne depuis QuickSight |
+| Intégration continue | [Exécution Tests RH réussie sur d3d99be](https://github.com/cnanaj-wq/aws-hr-data-governance/actions/runs/52961079027) | Les tests locaux sont exécutés sur GitHub sans identifiants AWS |
+
+**Recette sur données synthétiques.** Le [test SQL](tests/test_lab.py) attend 7 lignes contrôlées, 2 conformes et 5 anomalies, une par code. Le taux consolidé vaut **28,57 %**. Une moyenne simple des taux affichés (16,67 % et 100 %), arrondie au centième supérieur, donnerait **58,34 %**. Cet exemple explique pourquoi le rapport recalcule les ratios sur les volumes. Ces chiffres décrivent le jeu de test.
+
+## Architecture du lab
+
+![Du fichier de paie aux vues Athena et à QuickSight, avec le catalogue Glue](docs/architecture/architecture-lab.svg)
+
+La table externe `human_resources.salary_data` pointe sur le CSV dans Amazon S3. Le lab utilise une infrastructure existante. Les dépendances déclarées dans Glue permettent de remonter de la vue départementale à la source.
+
+| Composant | Responsabilité |
+|---|---|
+| [Dictionnaire](catalog/champs.csv) · [Glossaire](catalog/gouvernance_rh.json) · [Fiche métier](catalog/table_rh.json) | Définir les noms, types, classifications et termes de référence |
+| [Contrôle du catalogue](scripts/catalogue.py) | Comparer noms, ordre et types avec Glue |
+| [Commentaires](scripts/documenter_glue.py) · [Gouvernance](scripts/gouvernance_rh.py) | Synchroniser les commentaires techniques, termes et formulaires métier |
+| [Vue détaillée](sql/01_detail.sql) | Calculer le net attendu, les écarts et le statut de chaque ligne |
+| [Vue départementale](sql/02_performance.sql) | Agréger les effectifs, masses salariales, déductions et anomalies |
+| [Rapprochement](sql/03_validation.sql) | Vérifier que la synthèse restitue toutes les lignes et tous les codes |
+| [Politique IAM](security/iam/quicksight_hr_s3_readonly.json) | Définir les droits de lecture du rôle technique sur la source du lab |
+
+## Contrôles de paie
+
+![Logigramme des règles DQ01 à DQ05 et de leur ordre de priorité](docs/architecture/logigramme-dq.svg)
+
+La première condition satisfaite détermine le code de la ligne. Quand seuls le brut et la déduction sont absents, la ligne reçoit DQ02. Elle compte une fois dans le total des anomalies.
+
+Les montants sont convertis en décimaux à deux chiffres après la virgule. Un écart absolu de **0,01** est accepté. **0,02** déclenche DQ05. Seuls les écarts DQ05 alimentent le montant des anomalies. Les absences DQ01 à DQ04 alimentent le compteur de complétude.
+
+### Indicateurs consolidés
+
+| Indicateur | Calcul sur le périmètre filtré |
+|---|---|
+| Conformité | Somme des lignes conformes divisée par la somme des lignes contrôlées |
+| Brut moyen | Masse brute divisée par le nombre de salaires bruts renseignés |
+| Anomalies | Somme des compteurs DQ01 à DQ05 |
+| Écart financier | Somme des écarts absolus DQ05 |
+| Effectif global | Nombre d’identifiants distincts dans le détail, pour éviter de compter deux fois une personne présente dans plusieurs départements |
+
+Dans QuickSight, formater ce calcul en pourcentage.
+
+```text
+sum({nb_lignes_conformes}) / nullIf(sum({nb_lignes_controlees}), 0)
 ```
 
-Dans la palette Ctrl+Maj+P, choisir Python: Select Interpreter puis .venv. Les tests utilisent DuckDB et sept lignes synthétiques, sans accès AWS. Ils ne valident pas le lecteur CSV Athena.
+## Architecture cible
 
-## 2. Rapprocher le catalogue de Glue
+![Séparation des parcours de paie et de pilotage avec promotion des versions](docs/architecture/architecture-cible.svg)
 
-Lire le [catalogue](catalog/README.md). Vérifier le compte avant toute modification. Le contrôle utilise uniquement glue:GetTable. Si la région diffère, remplacer us-east-1.
+- **Paie habilitée** — réserver les montants et l’investigation au groupe autorisé. Tester la lecture, les filtres et les exports avec un compte habilité.
+- **Managers** — alimenter un dataset distinct sans montants, afficher `***` et appliquer une sécurité par ligne (RLS) sur le département. Appliquer le seuil de confidentialité validé par les RH avant diffusion.
+- **Exploitation** — suivre chaque chargement SPICE, rapprocher les volumes avec Athena, journaliser les rejets et alerter en cas d’échec.
+- **Livraison** — promouvoir les versions testées de DEV vers UAT, recueillir la validation métier et déployer en production avec des rôles séparés.
+
+## Exécution
+
+### 1. Tester localement sous PowerShell
+
+Depuis la racine du dépôt, avec Python 3.12 et Git.
+
+```powershell
+py -3.12 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements-dev.txt
+& $py -m unittest discover -s tests -v
+& $py scripts/gouvernance_rh.py --local
+```
+
+Les [tests de gouvernance](tests/test_gouvernance_rh.py) utilisent des doublures de Glue. DuckDB exécute les vues avec des données synthétiques. Le [workflow Tests RH](.github/workflows/ci.yml) lance la suite sur les push et les pull requests.
+
+### 2. Contrôler le catalogue AWS
+
+Utiliser AWS CLI v2 avec le profil du lab. Vérifier le compte, la région et la table externe avant intervention.
 
 ```powershell
 aws sts get-caller-identity
-.\.venv\Scripts\python.exe scripts/catalogue.py --region us-east-1
+& $py scripts/catalogue.py --region us-east-1
+& $py scripts/documenter_glue.py
+& $py scripts/gouvernance_rh.py
 ```
 
-Si le schéma diffère, contrôler la table, l’ordre des colonnes et le fichier source avant de modifier le dictionnaire. Le programme ne publie aucune métadonnée dans Glue. Pour rendre les définitions visibles dans AWS, reprendre les descriptions validées dans les commentaires de colonnes de la table Glue, puis vérifier leur présence. Ne modifier ni les types ni l’ordre.
+Les deux dernières commandes simulent les changements. Après revue, suivre la [procédure Glue](docs/gouvernance_rh.md), puis relancer la simulation pour vérifier que le catalogue est stable.
 
-## 3. Valider sur Athena
+### 3. Rapprocher les chiffres dans Athena
 
-Dans Athena, sélectionner AwsDataCatalog et human_resources. Vérifier la destination des résultats S3. Si les vues existent déjà, sauvegarder leur définition dans local/ avant de les remplacer. Exécuter séparément SHOW CREATE VIEW human_resources.vw_salary_data_quality puis SHOW CREATE VIEW human_resources.vw_department_performance. Conserver les définitions complètes et vérifier les différences.
+Dans `AwsDataCatalog / human_resources`, sauvegarder les définitions existantes avec `SHOW CREATE VIEW` dans un espace privé. Les deux premiers scripts remplacent les vues. Exécuter séparément [01](sql/01_detail.sql), [02](sql/02_performance.sql) puis [03](sql/03_validation.sql).
 
-Dans un onglet vide par fichier, exécuter sql/01_detail.sql puis sql/02_performance.sql puis sql/03_validation.sql. Les deux premiers remplacent les vues du même nom. Le troisième vérifie les totaux. Attendre OK et comparer lignes_csv avec le nombre d’enregistrements du CSV local. OK ne garantit pas zéro anomalie. Si un champ numérique vide produit HIVE_BAD_DATA avec OpenCSVSerde, interrompre la validation et examiner le CSV avant de prévoir une table de transit texte avec contrôle des conversions.
+La réconciliation renvoie `OK` si la source est non vide, si les volumes concordent et si les anomalies sont toutes classées. Un lot peut donc être correctement rapproché et contenir des anomalies de paie.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/catalogue.py --region us-east-1 --vues
+& $py scripts/catalogue.py --region us-east-1 --vues
 ```
 
-Consigner date, révision, identifiants de requêtes et résultat en espace privé. En cas d’échec, suspendre la diffusion, informer le référent BI et réappliquer les versions précédentes avec CREATE OR REPLACE VIEW dans le même ordre. Relancer les contrôles. Aucune alerte AWS automatique n’est activée.
+Exécuter le [rapprochement par département](docs/recette-departements.sql) séparément. Le résultat attendu est zéro ligne. Ce contrôle repère aussi des écarts entre départements qui se compensent au total.
 
-## 4. Versionner
+Comparer ensuite le volume importé dans SPICE à la vue départementale. En cas d’écart, suspendre la diffusion, conserver l’identifiant de requête dans un journal privé et rejouer les contrôles après correction. Voir la [recette QuickSight](docs/quicksight.md).
+
+### 4. Préparer une contribution
+
+Conserver hors de Git les données individuelles, les résultats Athena, les secrets et les sauvegardes. Contrôler les fichiers indexés avant chaque commit.
 
 ```powershell
-git add .github .vscode .gitignore .gitattributes README.md requirements-dev.txt catalog scripts sql tests docs
+& $py tools/verifier_index_rh.py
 git diff --cached --stat
 git diff --cached
-git commit -m "Ajout du catalogue RH et des contrôles Athena"
 ```
 
-Après revue, créer si souhaité un dépôt GitHub privé vide et pousser main. Le workflow exécute uniquement les tests locaux sans identifiants AWS. Utiliser des branches et une revue métier pour les changements de règles. Voir [préparation QuickSight](docs/quicksight.md).
+[Catalogue métier](catalog/README.md) · [Gouvernance Glue](docs/gouvernance_rh.md) · [Recette QuickSight](docs/quicksight.md)
+
+**Cédric NANA** · BI & Data · [Portfolio](https://cnanaj-wq.github.io/)

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="710" viewBox="0 0 1200 710" role="img"><title>Deux parcours pour deux niveaux d’habilitation</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#587187"/></marker></defs>
+<rect x="0" y="0" width="1200" height="710" rx="0" fill="#F3F7FA" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="133" rx="0" fill="#102941" stroke="none" stroke-width="2"/>
+<text x="38" y="34" font-family="Arial, sans-serif" font-size="16" fill="#70E3CE" font-weight="700" text-anchor="start">AWS   /   GOUVERNANCE RH                                     03    /    CIBLE PROPOSÉE</text>
+<text x="38" y="78" font-family="Arial, sans-serif" font-size="34" fill="white" font-weight="700" text-anchor="start">Deux parcours pour deux niveaux d’habilitation</text>
+<text x="38" y="111" font-family="Arial, sans-serif" font-size="19" fill="#D6E4F0" font-weight="400" text-anchor="start">Les données de paie restent dans un circuit restreint. Le parcours managers exclut les montants à la source.</text>
+<rect x="36" y="165" width="1128" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="56" y="196" font-family="Arial, sans-serif" font-size="16" fill="#2059AB" font-weight="700" text-anchor="start">DÉPLOIEMENT</text>
+<text x="56" y="232" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">GitHub privé   →   tests CI   →   DEV   →   recette UAT   →   validation humaine   →   PROD</text>
+<text x="56" y="264" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">SQL, métadonnées et définitions QuickSight versionnés. Accès AWS temporaire via OIDC.</text>
+<rect x="36" y="360" width="287" height="178" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="56" y="391" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">SOURCE CONTRÔLÉE</text>
+<text x="56" y="427" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">S3 · Glue · Athena</text>
+<text x="56" y="459" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Contrôles DQ01 à DQ05</text>
+<text x="56" y="484" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Rôles dédiés par usage</text>
+<text x="56" y="509" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Suivi des rejets</text>
+<rect x="395" y="320" width="350" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="415" y="351" font-family="Arial, sans-serif" font-size="16" fill="#2059AB" font-weight="700" text-anchor="start">PAIE HABILITÉE</text>
+<text x="415" y="387" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">Vues restreintes</text>
+<text x="415" y="419" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Montants et anomalies</text>
+<rect x="808" y="320" width="356" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="828" y="351" font-family="Arial, sans-serif" font-size="16" fill="#2059AB" font-weight="700" text-anchor="start">QUICK SIGHT   /   SPICE</text>
+<text x="828" y="387" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">Équipe paie</text>
+<text x="828" y="419" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Détail sur habilitation</text>
+<path d="M323 449H355V384H394" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M745 384H807" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="395" y="490" width="350" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="415" y="521" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">MANAGERS</text>
+<text x="415" y="557" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">Vue sans montants</text>
+<text x="415" y="589" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Petits groupes protégés</text>
+<rect x="808" y="490" width="356" height="128" rx="14" fill="white" stroke="#D6E1E9" stroke-width="2"/>
+<text x="828" y="521" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">QUICK SIGHT   /   SPICE</text>
+<text x="828" y="557" font-family="Arial, sans-serif" font-size="22" fill="#102941" font-weight="700" text-anchor="start">Responsables</text>
+<text x="828" y="589" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">RLS par département</text>
+<path d="M323 449H355V554H394" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M745 554H807" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="38" y="662" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">EXPLOITATION</text>
+<text x="200" y="662" font-family="Arial, sans-serif" font-size="19" fill="#102941" font-weight="400" text-anchor="start">Journaliser les imports, alerter sur échec, conserver la dernière version validée.</text>
+</svg>

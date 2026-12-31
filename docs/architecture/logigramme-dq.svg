@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="855" viewBox="0 0 1200 855" role="img"><title>Quel statut attribuer à chaque ligne de paie ?</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#587187"/></marker></defs>
+<rect x="0" y="0" width="1200" height="855" rx="0" fill="#F3F7FA" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="133" rx="0" fill="#102941" stroke="none" stroke-width="2"/>
+<text x="38" y="34" font-family="Arial, sans-serif" font-size="16" fill="#70E3CE" font-weight="700" text-anchor="start">AWS   /   GOUVERNANCE RH                                     02    /    RÈGLES SQL</text>
+<text x="38" y="78" font-family="Arial, sans-serif" font-size="34" fill="white" font-weight="700" text-anchor="start">Quel statut attribuer à chaque ligne de paie ?</text>
+<text x="38" y="111" font-family="Arial, sans-serif" font-size="19" fill="#D6E4F0" font-weight="400" text-anchor="start">Lecture de haut en bas. Le premier test positif détermine le seul code retenu.</text>
+<rect x="40" y="162" width="545" height="70" rx="14" fill="white" stroke="#CEDDE6" stroke-width="2"/>
+<text x="64" y="205" font-family="Arial, sans-serif" font-size="21" fill="#102941" font-weight="700" text-anchor="start">Brut, déductions et net tous nuls ?</text>
+<path d="M585 197H721" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="636" y="186" font-family="Arial, sans-serif" font-size="17" fill="#A73929" font-weight="700" text-anchor="start">Oui</text>
+<rect x="724" y="162" width="436" height="70" rx="14" fill="#FCEAE4" stroke="none" stroke-width="2"/>
+<text x="744" y="205" font-family="Arial, sans-serif" font-size="20" fill="#A73929" font-weight="700" text-anchor="start">DQ01</text>
+<text x="823" y="205" font-family="Arial, sans-serif" font-size="19" fill="#102941" font-weight="400" text-anchor="start">Trois montants manquants</text>
+<path d="M312 232V273" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="326" y="259" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">Non</text>
+<rect x="40" y="274" width="545" height="70" rx="14" fill="white" stroke="#CEDDE6" stroke-width="2"/>
+<text x="64" y="317" font-family="Arial, sans-serif" font-size="21" fill="#102941" font-weight="700" text-anchor="start">Salaire brut nul (NULL) ?</text>
+<path d="M585 309H721" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="636" y="298" font-family="Arial, sans-serif" font-size="17" fill="#A73929" font-weight="700" text-anchor="start">Oui</text>
+<rect x="724" y="274" width="436" height="70" rx="14" fill="#FCEAE4" stroke="none" stroke-width="2"/>
+<text x="744" y="317" font-family="Arial, sans-serif" font-size="20" fill="#A73929" font-weight="700" text-anchor="start">DQ02</text>
+<text x="823" y="317" font-family="Arial, sans-serif" font-size="19" fill="#102941" font-weight="400" text-anchor="start">Salaire brut manquant</text>
+<path d="M312 344V385" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="326" y="371" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">Non</text>
+<rect x="40" y="386" width="545" height="70" rx="14" fill="white" stroke="#CEDDE6" stroke-width="2"/>
+<text x="64" y="429" font-family="Arial, sans-serif" font-size="21" fill="#102941" font-weight="700" text-anchor="start">Déductions nulles (NULL) ?</text>
+<path d="M585 421H721" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="636" y="410" font-family="Arial, sans-serif" font-size="17" fill="#A73929" font-weight="700" text-anchor="start">Oui</text>
+<rect x="724" y="386" width="436" height="70" rx="14" fill="#FCEAE4" stroke="none" stroke-width="2"/>
+<text x="744" y="429" font-family="Arial, sans-serif" font-size="20" fill="#A73929" font-weight="700" text-anchor="start">DQ03</text>
+<text x="823" y="429" font-family="Arial, sans-serif" font-size="19" fill="#102941" font-weight="400" text-anchor="start">Déductions manquantes</text>
+<path d="M312 456V497" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="326" y="483" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">Non</text>
+<rect x="40" y="498" width="545" height="70" rx="14" fill="white" stroke="#CEDDE6" stroke-width="2"/>
+<text x="64" y="541" font-family="Arial, sans-serif" font-size="21" fill="#102941" font-weight="700" text-anchor="start">Salaire net nul (NULL) ?</text>
+<path d="M585 533H721" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="636" y="522" font-family="Arial, sans-serif" font-size="17" fill="#A73929" font-weight="700" text-anchor="start">Oui</text>
+<rect x="724" y="498" width="436" height="70" rx="14" fill="#FCEAE4" stroke="none" stroke-width="2"/>
+<text x="744" y="541" font-family="Arial, sans-serif" font-size="20" fill="#A73929" font-weight="700" text-anchor="start">DQ04</text>
+<text x="823" y="541" font-family="Arial, sans-serif" font-size="19" fill="#102941" font-weight="400" text-anchor="start">Salaire net manquant</text>
+<path d="M312 568V609" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="326" y="595" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">Non</text>
+<rect x="40" y="610" width="545" height="70" rx="14" fill="white" stroke="#CEDDE6" stroke-width="2"/>
+<text x="64" y="653" font-family="Arial, sans-serif" font-size="21" fill="#102941" font-weight="700" text-anchor="start">| brut − déductions − net | &gt; 0,01 ?</text>
+<path d="M585 645H721" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="636" y="634" font-family="Arial, sans-serif" font-size="17" fill="#A73929" font-weight="700" text-anchor="start">Oui</text>
+<rect x="724" y="610" width="436" height="70" rx="14" fill="#FCEAE4" stroke="none" stroke-width="2"/>
+<text x="744" y="653" font-family="Arial, sans-serif" font-size="20" fill="#A73929" font-weight="700" text-anchor="start">DQ05</text>
+<text x="823" y="653" font-family="Arial, sans-serif" font-size="19" fill="#102941" font-weight="400" text-anchor="start">Écart salarial</text>
+<path d="M312 680V721" stroke="#587187" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="326" y="707" font-family="Arial, sans-serif" font-size="16" fill="#006E66" font-weight="700" text-anchor="start">Non</text>
+<rect x="40" y="722" width="545" height="70" rx="14" fill="#D7F3ED" stroke="none" stroke-width="2"/>
+<text x="65" y="765" font-family="Arial, sans-serif" font-size="21" fill="#006E66" font-weight="700" text-anchor="start">OK     Conforme aux cinq contrôles</text>
+<text x="724" y="752" font-family="Arial, sans-serif" font-size="21" fill="#102941" font-weight="700" text-anchor="start">Agrégation par département</text>
+<text x="724" y="781" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">Anomalies = somme des cinq compteurs</text>
+<text x="42" y="831" font-family="Arial, sans-serif" font-size="18" fill="#435972" font-weight="400" text-anchor="start">NULL signifie absent. Un montant égal à zéro est une valeur renseignée.</text>
+</svg>
