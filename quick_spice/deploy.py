@@ -215,7 +215,7 @@ def main():
     jobs=[]
     known=list(pages(q.list_data_sets,"DataSetSummaries",AwsAccountId=account))
     for d in CFG["datasets"]:
-        if a.only and d["id"]!={"performance":"hr-performance-dev","quality":"hr-data-quality-dev"}[a.only]:
+        if a.only and d["id"]!={"performance":"hr-performance-dev","quality":"hr-detail-dev"}[a.only]:
             continue
         found=by_name(known,d["name"],"DataSetId")
         if found and found!=d["id"]:

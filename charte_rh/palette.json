@@ -1,0 +1,23 @@
+{
+  "font": "Open Sans",
+  "colors": {
+    "Ink": "#112C43",
+    "Text": "#18364F",
+    "Muted": "#51677B",
+    "Canvas": "#F1F4F7",
+    "Surface": "#FFFFFF",
+    "Line": "#DBE4EB",
+    "Blue": "#285ABA",
+    "Teal": "#006F66",
+    "Mint": "#84E3C6",
+    "Amber": "#975500",
+    "Red": "#B53145",
+    "Purple": "#7552A4",
+    "Soft": "#E7EFFC",
+    "SoftTeal": "#E0F4EF",
+    "SoftAmber": "#FFF0D7",
+    "SoftRed": "#FCE8EB"
+  },
+  "series": ["Blue", "Teal", "Purple", "Amber", "Red", "Muted"],
+  "seuils_labo": {"cible":0.99,"alerte":0.95}
+}

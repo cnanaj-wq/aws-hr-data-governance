@@ -42,3 +42,17 @@ Une nouvelle exécution --apply ne demande pas de nouvel import pour un dataset 
 Sans --only le script cible les deux vues. Les objets visibles de même nom mais avec un autre ID de dataset sont laissés intacts. Une connexion existante de même nom est réutilisée si son type et son groupe sont compatibles. Sur un nouveau lab, la connexion est créée en son absence. Le programme contrôle les colonnes physiques et leur type mais ne gère pas les transformations manuelles. Aucun tableau de bord, analyse ni planification n’est créé. Vérifier la précision des montants et les dates face à Athena.
 
 Pour les droits du compte appelant, prévoir selon les opérations STS GetCallerIdentity, Athena GetWorkGroup, Glue GetTable, QuickSight ListUsers ou DescribeUser, ListDataSources, ListDataSets, DescribeDataSource, DescribeDataSet, ListIngestions, DescribeIngestion, CreateDataSource si nécessaire, PassDataSource, CreateDataSet et CreateIngestion pour le rafraîchissement. Les tests hors ligne utilisent le dictionnaire glue_vues/vues.json du projet et ne nécessitent aucune connexion AWS.
+
+## Créer uniquement DS_HR_DETAIL
+
+Le sélecteur historique `--only quality` cible désormais `DS_HR_DETAIL` (ID `hr-detail-dev`). Si un ancien dataset DS_HR_DATA_QUALITY existe, vérifier les dépendances avant toute nouvelle création. Aucun renommage automatique.
+
+Pour le parcours du lab avec connexion Athena existante et dataset de performance déjà créé, utiliser le script dédié à la place du déploiement global. Il requiert la région us-east-1 et le namespace default. Exécuter d’abord la simulation.
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+$owner = Read-Host "Utilisateur QuickSight habilité"
+& $py .\quick_spice\creer_detail.py --owner $owner
+```
+
+Après validation du compte et de la capacité SPICE, pour une première création uniquement, ajouter `--apply --account` suivi du numéro de compte attendu. Pour consulter le chargement existant, utiliser `--status`. Le script laisse DS_HR_PERFORMANCE intact.

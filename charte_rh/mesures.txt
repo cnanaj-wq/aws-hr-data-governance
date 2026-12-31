@@ -1,0 +1,36 @@
+Quick Sight • dataset agrégé • chaque formule est un champ séparé
+
+TauxConformite (affichage pourcentage, 2 décimales)
+sum({nb_lignes_conformes}) / nullIf(sum({nb_lignes_controlees}), 0)
+
+TauxAnomalies (affichage pourcentage, 2 décimales)
+sum({nb_anomalies}) / nullIf(sum({nb_lignes_controlees}), 0)
+
+TauxCompletude
+1 - sum({nb_anomalies_completude}) / nullIf(sum({nb_lignes_controlees}), 0)
+
+TauxCoherenceSurCompletes
+1 - sum({dq05}) / nullIf(sum({nb_lignes_controlees}) - sum({nb_anomalies_completude}), 0)
+
+SoldeControle (attendu 0)
+sum({nb_lignes_controlees}) - sum({nb_lignes_conformes}) - sum({nb_anomalies})
+
+Paie uniquement • ne pas ajouter au dataset manager
+
+BrutMoyen
+sum({masse_salariale_brute}) / nullIf(sum({nb_salaires_bruts_renseignes}), 0)
+
+EcartMoyenDQ05
+sum({montant_ecarts_absolus}) / nullIf(sum({dq05}), 0)
+
+IndicateurTri (paramètre chaîne pMesure, valeurs Ecarts, Anomalies, Brut)
+ifelse(${pMesure} = 'Ecarts', sum({montant_ecarts_absolus}), ${pMesure} = 'Anomalies', sum({nb_anomalies}), sum({masse_salariale_brute}))
+
+PartEcarts (table avec department et sans Top N)
+sum({montant_ecarts_absolus}) / nullIf(sumOver(sum({montant_ecarts_absolus}), [], POST_AGG_FILTER), 0)
+
+Qlik Sense ou QlikView • couleur par expression, taux sur la sélection
+If(Sum(nb_lignes_controlees)>0,
+ If(Sum(nb_lignes_conformes)/Sum(nb_lignes_controlees)>=$(vRHCibleBp)/10000,
+ $(vRHTeal),If(Sum(nb_lignes_conformes)/Sum(nb_lignes_controlees)>=$(vRHAlerteBp)/10000,
+ $(vRHAmber),$(vRHRed))),$(vRHMuted))

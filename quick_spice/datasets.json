@@ -5,6 +5,6 @@
   "source": {"id": "athena-hr-dev", "name": "DS_ATHENA_HR_DEV"},
   "datasets": [
     {"id":"hr-performance-dev","name":"DS_HR_PERFORMANCE","view":"vw_department_performance","columns":28},
-    {"id":"hr-data-quality-dev","name":"DS_HR_DATA_QUALITY","view":"vw_salary_data_quality","columns":24}
+    {"id":"hr-detail-dev","name":"DS_HR_DETAIL","view":"vw_salary_data_quality","columns":24}
   ]
 }

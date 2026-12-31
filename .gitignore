@@ -168,3 +168,7 @@ backups/
 config.local.*
 settings.local.*
 local/
+
+# Restitutions locales et exports de la charte
+/charte_rh/exports/
+*.html

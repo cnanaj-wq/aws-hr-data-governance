@@ -22,7 +22,7 @@ def controle(nom, contenu):
         if (len(rows) != 14 or rows[0] != ["champ","type_glue","classification","definition"]
                 or any(len(row)!=4 for row in rows)):
             return "dictionnaire inattendu"
-    elif p.suffix in ".csv .tsv .xlsx .xls .xlsm .parquet .zip .gz .pem .key .tfvars .sqlite .log .duckdb .pfx .pdf .png .webp .jpg .pbix".split():
+    elif p.suffix in ".csv .tsv .xlsx .xls .xlsm .parquet .zip .gz .pem .key .tfvars .sqlite .log .duckdb .pfx .pdf .pptx .docx .html .png .webp .jpg .pbix".split():
         return "format à examiner"
     if re.search(rb"(?:AKIA|ASIA)[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:empid,na" rb"me,gender,dateofbirth,age,joindate)",contenu):
         return "signature sensible"

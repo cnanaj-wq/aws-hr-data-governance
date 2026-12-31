@@ -14,7 +14,7 @@
 
 Le fichier de paie du lab regroupe des informations individuelles, le département de rattachement et les montants versés. Un total cohérent peut masquer deux erreurs qui se compensent. Par exemple, un net supérieur de 20 au montant attendu dans un département et un net inférieur de 20 dans un autre donnent un écart global nul. Le cumul des écarts absolus révèle pourtant 40 à examiner.
 
-Le projet contrôle chaque enregistrement dans Amazon Athena avant de calculer les indicateurs par département. AWS Glue documente les champs et leurs dépendances. QuickSight exploite la vue agrégée pour le pilotage RH.
+Le projet contrôle chaque enregistrement dans Amazon Athena avant de calculer les indicateurs par département. AWS Glue documente les champs et leurs dépendances. QuickSight utilise deux datasets SPICE pour le pilotage par département et les investigations réservées à la paie.
 
 ## Besoin métier
 
@@ -33,7 +33,7 @@ Le projet contrôle chaque enregistrement dans Amazon Athena avant de calculer l
 | Synchronisation Python | **0 opération prévue** après réexécution | Les métadonnées relues correspondent à la configuration du lab |
 | Athena | **2 vues** de 24 et 28 colonnes | Le détail qualifié alimente la synthèse par département |
 | QuickSight | **154 lignes** dans l’aperçu de `DS_HR_PERFORMANCE` | L’accès à la vue agrégée fonctionne depuis QuickSight |
-| Intégration continue | [Exécution Tests RH réussie sur d3d99be](https://github.com/cnanaj-wq/aws-hr-data-governance/actions/runs/52961079027) | Les tests locaux sont exécutés sur GitHub sans identifiants AWS |
+| Intégration continue | [Tests RH sur main](https://github.com/cnanaj-wq/aws-hr-data-governance/actions/workflows/ci.yml) | 30 tests hors ligne sur le catalogue, les vues, SPICE et la sécurité du dépôt |
 
 **Recette sur données synthétiques.** Le [test SQL](tests/test_lab.py) attend 7 lignes contrôlées, 2 conformes et 5 anomalies, une par code. Le taux consolidé vaut **28,57 %**. Une moyenne simple des taux affichés (16,67 % et 100 %), arrondie au centième supérieur, donnerait **58,34 %**. Cet exemple explique pourquoi le rapport recalcule les ratios sur les volumes. Ces chiffres décrivent le jeu de test.
 
@@ -52,6 +52,19 @@ La table externe `human_resources.salary_data` pointe sur le CSV dans Amazon S3.
 | [Vue départementale](sql/02_performance.sql) | Agréger les effectifs, masses salariales, déductions et anomalies |
 | [Rapprochement](sql/03_validation.sql) | Vérifier que la synthèse restitue toutes les lignes et tous les codes |
 | [Politique IAM](security/iam/quicksight_hr_s3_readonly.json) | Définir les droits de lecture du rôle technique sur la source du lab |
+
+## Tableau de bord QuickSight
+
+| Dataset SPICE | Vue Athena | Granularité |
+|---|---|---|
+| `DS_HR_PERFORMANCE` | `vw_department_performance` | Une ligne par département |
+| `DS_HR_DETAIL` | `vw_salary_data_quality` | Une ligne par enregistrement salarial |
+
+Les deux jeux restent séparés. Une jointure sur le département répéterait les montants agrégés sur chaque ligne de paie.
+
+[Recette des six feuilles](docs/quicksight.md) · [Scripts SPICE](quick_spice/README.md) · [Charte Paie RH](charte_rh/README.md) · [Documentation des vues et lineage](glue_vues/README.md)
+
+Le [simulateur IAM](security/iam/simulate_permissions.py) vérifie la politique proposée avec les variables locales `HR_BUCKET` et `AWS_ACCOUNT_ID`. Il ne modifie pas les droits du rôle. Vérifier séparément les accès des lecteurs dans QuickSight.
 
 ## Contrôles de paie
 
@@ -96,7 +109,7 @@ Depuis la racine du dépôt, avec Python 3.12 et Git.
 py -3.12 -m venv .venv
 $py = ".\.venv\Scripts\python.exe"
 & $py -m pip install -r requirements-dev.txt
-& $py -m unittest discover -s tests -v
+& $py tools/tests_rh.py
 & $py scripts/gouvernance_rh.py --local
 ```
 
