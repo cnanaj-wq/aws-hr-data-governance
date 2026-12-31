@@ -19,3 +19,15 @@ class PublicationRH(unittest.TestCase):
     def test_csv(self):
         self.assertTrue(controle("salary-data.csv", b"test"))
         self.assertTrue(controle("catalog/champs.csv", b"colonnes,inattendues"))
+
+    def test_captures_fictives(self):
+        from pathlib import Path
+        from tools.verifier_index_rh import CAPTURES
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(len(CAPTURES), 6)
+        for path in CAPTURES:
+            data = (root / path).read_bytes()
+            self.assertIsNone(controle(path, data))
+            self.assertTrue(controle(path, data + b"x"))
+            self.assertTrue(controle("capture.webp", data))
+            self.assertIn("](" + path + ")", (root / "README.md").read_text("utf-8"))

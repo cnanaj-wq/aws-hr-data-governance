@@ -9,7 +9,7 @@ SUITES = (
     ("Catalogue, SQL et gouvernance", "tests", "test*.py", 9),
     ("Glue et lineage", "glue_vues", "tests_vues.py", 7),
     ("QuickSight SPICE", "quick_spice", "tests.py", 10),
-    ("Sécurité de publication", "tests", "test_publication_rh.py", 4),
+    ("Sécurité de publication", "tests", "test_publication_rh.py", 5),
 )
 
 

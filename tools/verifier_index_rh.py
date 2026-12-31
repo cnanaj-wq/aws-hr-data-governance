@@ -1,15 +1,30 @@
 """Contrôle local de l'index Git. Aucun contenu de fichier dans les messages."""
 from pathlib import PurePosixPath
+import hashlib
 import csv
 import io
 import re
 import subprocess
 import sys
 
+# Seules les six captures fictives relues sont autorisées.
+CAPTURES = {
+    "docs/dashboard/01-executive-overview.png": "b72d405a1f4092881bda8ad2131c345ac151e2a33fd6ac0df50de7a9f67d1796",
+    "docs/dashboard/02-payroll-analytics.png": "2304af64f60d9d10a8efee65cbcd630a51c7a6a465885a2e4e9c5538d17c0127",
+    "docs/dashboard/03-workforce-analytics.png": "6f916d97b6859bd889025c2fd95f8f7ad938c2aad90e0c243a588cc252193f55",
+    "docs/dashboard/04-data-quality.png": "debc40555f370c52fcb4141674c4b7cf145fe743219cd19ae89dbdaa5eaf17ef",
+    "docs/dashboard/05-investigation.png": "a1316bbfaa4dcae0784d8e8f185e939084c892570ff04730b91417cb4f810b51",
+    "docs/dashboard/06-governance.png": "5ddd7de92430efa13844b70d57c172d19f07ad6eb42aba5ec7b17a613ee93095",
+}
+
 def git(*args):
     return subprocess.check_output(["git", *args])
 
 def controle(nom, contenu):
+    if nom in CAPTURES:
+        if hashlib.sha256(contenu).hexdigest() != CAPTURES[nom]:
+            return "capture modifiée à examiner"
+        return None
     p = PurePosixPath(nom.lower())
     if p.name == ".env" or p.name.startswith(".env.") and p.name != ".env.example":
         return "configuration privée"

@@ -8,7 +8,62 @@
 
 **Avant de présenter une masse salariale en comité de direction, comment vérifier les chiffres et retrouver l’origine d’un écart ?**
 
-[Résultats](#résultats) · [Architecture](#architecture-du-lab) · [Contrôles](#contrôles-de-paie) · [Cible](#architecture-cible) · [Exécution](#exécution)
+[Galerie](#galerie-quicksight) · [Résultats](#résultats) · [Architecture](#architecture-du-lab) · [Contrôles](#contrôles-de-paie) · [Cible](#architecture-cible) · [Exécution](#exécution)
+
+## Galerie QuickSight
+
+Les six feuilles de **Paie RH V2** utilisent des données fictives. Clique sur une capture pour la voir en pleine résolution.
+
+### 01 · Executive Overview
+
+Sur les **154 départements**, 51 concentrent 80 % de la masse brute. Les cinq contrôles de paie ne détectent aucune anomalie parmi les **1 802 lignes** de cette démonstration.
+
+[![Classement des départements, exposition aux anomalies et courbe de Pareto de la masse brute](docs/dashboard/01-executive-overview.png)](docs/dashboard/01-executive-overview.png)
+
+<details>
+<summary><strong>02 · Payroll Analytics</strong></summary>
+
+Le passage du brut au net rapproche les **316,84 M** de brut des **96,18 M** de déductions et des **220,66 M** de net. Les montants sont exprimés en unités monétaires.
+
+[![Passage du brut au net, répartition des salaires et dispersion par poste](docs/dashboard/02-payroll-analytics.png)](docs/dashboard/02-payroll-analytics.png)
+
+</details>
+
+<details>
+<summary><strong>03 · Workforce Analytics</strong></summary>
+
+La tranche des **25 à 34 ans** regroupe 1 215 des 1 802 collaborateurs. Les cohortes d’embauche et la matrice d’ancienneté complètent cette lecture.
+
+[![Pyramide des âges, cohortes d’embauche et ancienneté par département](docs/dashboard/03-workforce-analytics.png)](docs/dashboard/03-workforce-analytics.png)
+
+</details>
+
+<details>
+<summary><strong>04 · Data Quality</strong></summary>
+
+La matrice détaille les cinq contrôles par département. La conformité de **100 %** concerne les règles DQ01 à DQ05 sur le lot illustré.
+
+[![Contrôles DQ01 à DQ05 et matrice de conformité par département](docs/dashboard/04-data-quality.png)](docs/dashboard/04-data-quality.png)
+
+</details>
+
+<details>
+<summary><strong>05 · Investigation</strong></summary>
+
+La sélection ne contient aucun dossier en anomalie. La liste et la fiche individuelle restent donc vides.
+
+[![Liste des anomalies vide et fiche de paie sans dossier sélectionné](docs/dashboard/05-investigation.png)](docs/dashboard/05-investigation.png)
+
+</details>
+
+<details>
+<summary><strong>06 · Governance</strong></summary>
+
+La feuille relie les deux vues Athena aux datasets SPICE et présente les définitions des 13 champs source, leur classification et les règles de contrôle.
+
+[![Vues Athena, datasets SPICE, règles de contrôle, catalogue RH et habilitations](docs/dashboard/06-governance.png)](docs/dashboard/06-governance.png)
+
+</details>
 
 ## Contexte
 
@@ -33,7 +88,7 @@ Le projet contrôle chaque enregistrement dans Amazon Athena avant de calculer l
 | Synchronisation Python | **0 opération prévue** après réexécution | Les métadonnées relues correspondent à la configuration du lab |
 | Athena | **2 vues** de 24 et 28 colonnes | Le détail qualifié alimente la synthèse par département |
 | QuickSight | **154 lignes** dans l’aperçu de `DS_HR_PERFORMANCE` | L’accès à la vue agrégée fonctionne depuis QuickSight |
-| Intégration continue | [Tests RH sur main](https://github.com/cnanaj-wq/aws-hr-data-governance/actions/workflows/ci.yml) | 30 tests hors ligne sur le catalogue, les vues, SPICE et la sécurité du dépôt |
+| Intégration continue | [Tests RH sur main](https://github.com/cnanaj-wq/aws-hr-data-governance/actions/workflows/ci.yml) | 31 tests hors ligne sur le catalogue, les vues, SPICE et la sécurité du dépôt |
 
 **Recette sur données synthétiques.** Le [test SQL](tests/test_lab.py) attend 7 lignes contrôlées, 2 conformes et 5 anomalies, une par code. Le taux consolidé vaut **28,57 %**. Une moyenne simple des taux affichés (16,67 % et 100 %), arrondie au centième supérieur, donnerait **58,34 %**. Cet exemple explique pourquoi le rapport recalcule les ratios sur les volumes. Ces chiffres décrivent le jeu de test.
 

@@ -172,3 +172,11 @@ local/
 # Restitutions locales et exports de la charte
 /charte_rh/exports/
 *.html
+
+# Captures fictives vérifiées du démonstrateur
+!/docs/dashboard/01-executive-overview.png
+!/docs/dashboard/02-payroll-analytics.png
+!/docs/dashboard/03-workforce-analytics.png
+!/docs/dashboard/04-data-quality.png
+!/docs/dashboard/05-investigation.png
+!/docs/dashboard/06-governance.png
