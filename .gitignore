@@ -1,16 +1,170 @@
+# ============================================================
+# AWS HR DATA GOVERNANCE
+# Protection des données, secrets et fichiers locaux
+# ============================================================
+
+# ------------------------------------------------------------
+# 01. Python
+# ------------------------------------------------------------
 .venv/
+venv/
+env/
 __pycache__/
-*.pyc
-*.csv
-!catalog/champs.csv
-*.xlsx
-*.parquet
-*.log
-*.tfstate*
-.terraform/
-*.tfvars*
-.env*
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# ------------------------------------------------------------
+# 02. IDE et système
+# ------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.bak
+*.tmp
+~$*
+
+# ------------------------------------------------------------
+# 03. Secrets et authentification
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
 .aws/
+credentials
+credentials.*
+secrets/
+**/secrets.*
 *.pem
-local/
+*.key
+*.p12
+*.pfx
+*.crt
+*.token
+*.tfvars
+*.tfvars.json
+
+# ------------------------------------------------------------
+# 04. Données RH et salariales
+# ------------------------------------------------------------
+data/
+raw/
+bronze/
+silver/
+gold/
+datasets/
+downloads/
+extracts/
+sensitive/
+confidential/
+private/
+
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.parquet
+*.avro
+*.orc
+*.feather
+*.ndjson
+*.jsonl
+*.sqlite
+*.db
+*.duckdb
+
+# Dictionnaire de données uniquement
+!/catalog/champs.csv
+
+# Protection explicite du fichier salarial
+salary-data*
+salary_data.csv
+*payroll*.csv
+*salary*.xlsx
+*paie*.xlsx
+
+# ------------------------------------------------------------
+# 05. Résultats Athena
+# ------------------------------------------------------------
+athena-query-results/
+query-results/
+aws-athena-query-results*/
+*.metadata
+*.csv.metadata
+*.txt.metadata
+
+# ------------------------------------------------------------
+# 06. Terraform
+# ------------------------------------------------------------
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Conserver le verrouillage des versions Terraform
+!.terraform.lock.hcl
+
+# ------------------------------------------------------------
+# 07. QuickSight et exports BI
+# ------------------------------------------------------------
 exports/
+spice/
+screenshots/
+*.pbix
+*.pbit
+*.qvd
+*.qvf
+*.qvw
+
+# ------------------------------------------------------------
+# 08. Logs et fichiers temporaires
+# ------------------------------------------------------------
+logs/
+tmp/
+temp/
+cache/
+backups/
+*.log
+*.out
+*.dump
+
+# ------------------------------------------------------------
+# 09. Archives et documents potentiellement sensibles
+# ------------------------------------------------------------
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.pdf
+*.docx
+*.pptx
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# ------------------------------------------------------------
+# 10. Configuration locale
+# ------------------------------------------------------------
+config.local.*
+settings.local.*
+local/
