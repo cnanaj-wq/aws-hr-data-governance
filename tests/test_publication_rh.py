@@ -1,3 +1,4 @@
+import hashlib
 import unittest
 from tools.verifier_index_rh import controle
 
@@ -19,6 +20,15 @@ class PublicationRH(unittest.TestCase):
     def test_csv(self):
         self.assertTrue(controle("salary-data.csv", b"test"))
         self.assertTrue(controle("catalog/champs.csv", b"colonnes,inattendues"))
+
+        # Un média du site passe seulement avec son empreinte, une page seulement sans donnée sensible.
+        empreinte = {"video/apercu.jpg": hashlib.sha256(b"relu").hexdigest()}
+        self.assertIsNone(controle("video/apercu.jpg", b"relu", empreinte))
+        self.assertTrue(controle("video/apercu.jpg", b"autre", empreinte))
+        self.assertTrue(controle("img/inconnue.png", b"x"))
+        self.assertIsNone(controle("index.html", b"<p>ok</p>"))
+        self.assertTrue(controle("index.html", b"compte " + b"7" * 12))
+        self.assertTrue(controle("export.html", b"<p>ok</p>"))
 
     def test_captures_fictives(self):
         from pathlib import Path

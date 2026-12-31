@@ -1,0 +1,15 @@
+{
+ "img/architecture.png": "24a06f01f3c2206f5d2e20af3b7fd5441458b3d63fe7bf2a682a450ca7bc9893",
+ "img/entete.png": "72938064f38c03458833a971672f2ced08ac6ff55bc228bd0bc5a7a81cc7628f",
+ "img/fil-du-projet.png": "66b988d0224600e0c8778f797eedf6102650d0d645a3ce383992a998a646ef60",
+ "img/video-en.jpg": "8125481ae85a15a1f58bae3b54ebc4b06c274de05bef9c40fb4d43b1bb7273f4",
+ "img/video-fr.jpg": "6f0b8a31a28d72a71e3b494c0a92538f051f3c8ef7598f6a3932a46fa210fb3f",
+ "img/captures/01-executive-overview.webp": "023655ba31bc75b337e4e50a752a7f1f5ff1d9381289cf2f94f6129f77a3c390",
+ "img/captures/02-payroll-analytics.webp": "434571edd47da0ee0a3ecae7cff85fda98c9e1a16cfb0a43d9d48f3d8aecbe49",
+ "img/captures/03-workforce-analytics.webp": "17639508b568d1e34234c9177e2939a75d9624a5e11379af6e7fbe9a9ddefc66",
+ "img/captures/04-data-quality.webp": "efb18abc19d8adcc34c02437bdb920abbc89a2cb754eb3ea17680e02a3723688",
+ "img/captures/05-investigation.webp": "98c80c3b9790d6ee7b190dcb32e28a6772397d6bc1c5734b408feea5eecda346",
+ "img/captures/06-governance.webp": "d359ece1e19661714c3e7b57e2641c3694eaf70651d3c6a04ff338ccdbaf22c8",
+ "video/apercu.jpg": "7876a95ec2723c0cdcbd163312ecae594a8419afd5997ef8c1d29688083f885c",
+ "video/aws-hr-data-governance.mp4": "c3aa6e742c410dc89d7a45802ce7a2bd37059a0cb2f871c187a64642acc1cd33"
+}

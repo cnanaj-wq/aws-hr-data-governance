@@ -180,3 +180,11 @@ local/
 !/docs/dashboard/04-data-quality.png
 !/docs/dashboard/05-investigation.png
 !/docs/dashboard/06-governance.png
+
+# Site GitHub Pages : pages et médias relus (empreintes dans site_web/medias.json)
+!/index.html
+!/video.html
+!/img/*.png
+!/img/*.jpg
+!/img/captures/*.webp
+!/video/*.jpg

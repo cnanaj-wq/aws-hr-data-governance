@@ -3,6 +3,7 @@ from pathlib import PurePosixPath
 import hashlib
 import csv
 import io
+import json
 import re
 import subprocess
 import sys
@@ -17,13 +18,24 @@ CAPTURES = {
     "docs/dashboard/06-governance.png": "5ddd7de92430efa13844b70d57c172d19f07ad6eb42aba5ec7b17a613ee93095",
 }
 
+# Pages du site : contenu contrôlé comme du code.
+PAGES = {"index.html", "video.html"}
+# Médias du site : seuls ceux dont l'empreinte est enregistrée après relecture passent.
+REGISTRE = "site_web/medias.json"
+MEDIAS = re.compile(r"(?:img/[a-z-]+\.(?:png|jpg)|img/captures/[a-z0-9-]+\.webp|video/[a-z-]+\.(?:jpg|mp4))")
+
+
 def git(*args):
     return subprocess.check_output(["git", *args])
 
-def controle(nom, contenu):
+def controle(nom, contenu, medias=None):
     if nom in CAPTURES:
         if hashlib.sha256(contenu).hexdigest() != CAPTURES[nom]:
             return "capture modifiée à examiner"
+        return None
+    if MEDIAS.fullmatch(nom):
+        if hashlib.sha256(contenu).hexdigest() != (medias or {}).get(nom):
+            return "média non enregistré à relire"
         return None
     p = PurePosixPath(nom.lower())
     if p.name == ".env" or p.name.startswith(".env.") and p.name != ".env.example":
@@ -37,7 +49,7 @@ def controle(nom, contenu):
         if (len(rows) != 14 or rows[0] != ["champ","type_glue","classification","definition"]
                 or any(len(row)!=4 for row in rows)):
             return "dictionnaire inattendu"
-    elif p.suffix in ".csv .tsv .xlsx .xls .xlsm .parquet .zip .gz .pem .key .tfvars .sqlite .log .duckdb .pfx .pdf .pptx .docx .html .png .webp .jpg .pbix".split():
+    elif nom not in PAGES and p.suffix in ".csv .tsv .xlsx .xls .xlsm .parquet .zip .gz .pem .key .tfvars .sqlite .log .duckdb .pfx .pdf .pptx .docx .html .png .webp .jpg .jpeg .gif .mp4 .mov .webm .pbix".split():
         return "format à examiner"
     if re.search(rb"(?:AKIA|ASIA)[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:empid,na" rb"me,gender,dateofbirth,age,joindate)",contenu):
         return "signature sensible"
@@ -55,15 +67,16 @@ def controle(nom, contenu):
         return "nom de bucket S3 en clair"
     if re.search(rb"(?i)\b[a-z0-9-]+-athena-[0-9a-f]{12,}\b", contenu):
         return "nom de bucket Athena à examiner"
-    if not contenu.strip() and p.name != "__init__.py":
+    if not contenu.strip() and p.name not in ("__init__.py", ".nojekyll"):
         return "vide"
 
 def main():
     tracked = [n.decode() for n in git("ls-files","-z").split(b"\0") if n]
+    medias = json.loads(git("show", ":" + REGISTRE)) if REGISTRE in tracked else {}
     erreurs = 0
     for nom in tracked:
         try:
-            raison = controle(nom, git("show", ":"+nom))
+            raison = controle(nom, git("show", ":"+nom), medias)
         except (ValueError, csv.Error, subprocess.CalledProcessError):
             raison = "lecture impossible"
         if raison:

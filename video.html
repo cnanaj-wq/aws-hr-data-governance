@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vidéo du projet AWS RH Data Governance</title>
+<meta name="description" content="Présentation en vidéo (45 s) du projet AWS RH Data Governance : les contrôles de paie et les six écrans QuickSight. Données fictives.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23112c43'/%3E%3Cpath d='M7 25V16h5v9zM14 25V11h5v14zM21 25V7h5v18z' fill='%2384e3c6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://cnanaj-wq.github.io/aws-hr-data-governance/video.html">
+<style>
+  .video { max-width: 960px; margin: 0 auto; padding: var(--e-5) var(--e-4) var(--e-6); display: grid; gap: var(--e-5); grid-template-columns: minmax(0, 420px) 1fr; align-items: start; }
+  .video video { width: 100%; height: auto; aspect-ratio: 1080 / 1350; background: #000; border-radius: var(--rayon); box-shadow: var(--ombre); }
+  .video h2 { font-size: var(--t-xl); line-height: 1.2; margin-bottom: var(--e-2); }
+  .video p { max-width: 60ch; margin-bottom: var(--e-3); }
+  .video ul { margin: 0 0 var(--e-4) 1.1em; display: grid; gap: var(--e-1); }
+  .video .liens { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+  .video .liens a { text-decoration: none; }
+  @media (max-width: 800px) { .video { grid-template-columns: 1fr; } .video video { max-width: 420px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="bandeau-titre">
+  <div class="bandeau-titre__texte">
+    <h1>AWS RH Data Governance</h1>
+    <p>Le projet en vidéo · 45 secondes</p>
+  </div>
+</header>
+
+<main id="contenu" class="video">
+  <video controls playsinline preload="metadata" poster="video/apercu.jpg">
+    <source src="video/aws-hr-data-governance.mp4" type="video/mp4">
+    Votre navigateur ne lit pas cette vidéo. <a href="video/aws-hr-data-governance.mp4">Téléchargez-la</a>.
+  </video>
+  <div>
+    <h2>Masse salariale : peut-on présenter ces chiffres ?</h2>
+    <p>En 45 secondes, le chemin de la donnée : Amazon S3 stocke le fichier de paie, Athena contrôle chaque ligne,
+      AWS Glue documente les champs et QuickSight restitue six écrans.</p>
+    <ul>
+      <li>1 802 lignes de paie fictives, classées par cinq règles.</li>
+      <li>Un écart total nul peut cacher deux erreurs : le contrôle se fait ligne par ligne.</li>
+      <li>13 champs documentés, dont 11 classés « Restreint ».</li>
+    </ul>
+    <div class="liens">
+      <a class="bouton-secondaire" href="./">Ouvrir le démonstrateur interactif</a>
+      <a class="bouton-secondaire" href="https://github.com/cnanaj-wq/aws-hr-data-governance">Voir le projet sur GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer class="pied">
+  <p>Vidéo en français, sans voix ni musique. Données fictives.</p>
+  <p>Cédric NANA, consultant Data Analytics.</p>
+</footer>
+</body>
+</html>

@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
     ("Catalogue, SQL et gouvernance", "tests", "test*.py", 9),
+    ("Site et captures", "tests", "test_site.py", 4),
     ("Glue et lineage", "glue_vues", "tests_vues.py", 7),
     ("QuickSight SPICE", "quick_spice", "tests.py", 10),
     ("Sécurité de publication", "tests", "test_publication_rh.py", 5),
@@ -35,7 +36,7 @@ def main():
             suite = unittest.TestLoader().discover(str(ROOT / directory), pattern=pattern)
             items = list(cases(suite))
             if title == SUITES[0][0]:
-                items = [t for t in items if type(t).__module__ != "test_publication_rh"]
+                items = [t for t in items if type(t).__module__ not in ("test_publication_rh", "test_site")]
             ids = {t.id() for t in items}
             if ids & seen or len(ids) != len(items):
                 raise ValueError("Test en double")
