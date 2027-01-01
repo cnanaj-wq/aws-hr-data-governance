@@ -1,5 +1,6 @@
 import json
 import re
+import struct
 import unittest
 from decimal import Decimal
 from pathlib import Path
@@ -31,3 +32,23 @@ class Site(unittest.TestCase):
         taux = Decimal(100 * codes.count("OK")) / len(codes)
         self.assertEqual(taux.quantize(Decimal("0.01")), Decimal("28.57"))
         self.assertEqual(sorted(set(codes)), ["DQ01", "DQ02", "DQ03", "DQ04", "DQ05", "OK"])
+
+    def test_captures_bilingues(self):
+        """Chaque capture a sa version anglaise, aux mêmes dimensions : la bascule ne déplace rien."""
+        def taille(p):
+            return struct.unpack(">II", p.read_bytes()[16:24])
+        fr = sorted((RACINE / "docs/dashboard").glob("*.png"))
+        self.assertEqual(len(fr), 6)
+        for p in fr:
+            with self.subTest(capture=p.name):
+                self.assertEqual(taille(p), taille(p.parent / "en" / p.name))
+                self.assertNotEqual(p.read_bytes(), (p.parent / "en" / p.name).read_bytes())
+
+    def test_textes_traduits(self):
+        """Chaque libellé issu des données a sa traduction dans app.js."""
+        js, d = (RACINE / "app.js").read_text("utf-8"), donnees()
+        textes = {x[0] for x in d["tranches_brut"] + d["suites"]} | {x[k] for x in d["champs"] for k in (2, 3)}
+        textes |= {x[k] for x in d["datasets"] for k in ("grain", "usage")} | {x[k] for x in d["habilitations"] for k in (0, 2, 3)}
+        for t in sorted(textes):
+            with self.subTest(texte=t):
+                self.assertIn(f'"{t}": "', js)

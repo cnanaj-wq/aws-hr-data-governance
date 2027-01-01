@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/data-fictional-006E66" alt="Fictional data">
 </p>
 
-<p align="center"><a href="https://cnanaj-wq.github.io/aws-hr-data-governance/">Demo</a> · <a href="#the-six-quicksight-screens">Six screens</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="docs/execution.md">Running it (French)</a> · <a href="CHANGELOG.md">Changelog (French)</a></p>
+<p align="center"><a href="https://cnanaj-wq.github.io/aws-hr-data-governance/?lang=en">Demo</a> · <a href="#the-six-quicksight-screens">Six screens</a> · <a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="docs/execution.md">Running it (French)</a> · <a href="CHANGELOG.md">Changelog (French)</a></p>
 
 ## The project on video
 
@@ -31,7 +31,7 @@
   </tr>
 </table>
 
-**Open the interactive dashboard (in French): https://cnanaj-wq.github.io/aws-hr-data-governance/**
+**Open the interactive dashboard (French and English): https://cnanaj-wq.github.io/aws-hr-data-governance/?lang=en**
 
 ![HR payroll: from the business need to the correction](img/fil-du-projet.png)
 
@@ -49,14 +49,14 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe tools/tests_rh.py
 ```
 
-The report shows five suites and 35 tests, all "OK". DuckDB runs the Athena views on a small test set.
+The report shows five suites and 37 tests, all "OK". DuckDB runs the Athena views on a small test set.
 
 ## Choose your next step
 
 | You want to | Go to |
 |---|---|
-| See the result | [Interactive dashboard](https://cnanaj-wq.github.io/aws-hr-data-governance/) or [45-second video](https://cnanaj-wq.github.io/aws-hr-data-governance/video.html) |
-| Try the rules | [DQ01 to DQ05 simulator](https://cnanaj-wq.github.io/aws-hr-data-governance/#controles) |
+| See the result | [Interactive dashboard](https://cnanaj-wq.github.io/aws-hr-data-governance/?lang=en) or [45-second video](https://cnanaj-wq.github.io/aws-hr-data-governance/video.html) |
+| Try the rules | [DQ01 to DQ05 simulator](https://cnanaj-wq.github.io/aws-hr-data-governance/?lang=en#controles) |
 | Read the SQL | [Detail view](sql/01_detail.sql), [department view](sql/02_performance.sql), [reconciliation](sql/03_validation.sql) |
 | Understand the catalog | [Data dictionary](catalog/champs.csv) and [Glue governance](docs/gouvernance_rh.md) |
 | Run it on AWS | [Detailed steps](docs/execution.md) and [QuickSight checks](docs/quicksight.md) |
@@ -102,7 +102,7 @@ The starting point: 1,802 fictional payroll rows, 154 departments and 316.84 M m
 | SPICE datasets | 2 |
 | Control rules | 5 |
 | Documented fields | 13 |
-| Offline tests | 35 |
+| Offline tests | 37 |
 
 Safeguards around the pipeline:
 
@@ -112,43 +112,43 @@ Safeguards around the pipeline:
 
 ## The six QuickSight screens
 
-Screenshots of the **Paie RH V2** dashboard, in French, with fictional data. Click an image to open it at full resolution.
+Screenshots of the HR payroll dashboard V2, in English, with fictional data. Click an image to open it at full resolution.
 
 ### 1. Executive Overview
 
 Gross pay by department, exposure to anomalies and the Pareto curve: 51 of 154 departments hold 80% of the total.
 
-[![Department ranking, exposure to anomalies and Pareto curve of gross pay](docs/dashboard/01-executive-overview.png)](docs/dashboard/01-executive-overview.png)
+[![Department ranking, exposure to anomalies and Pareto curve of gross pay](docs/dashboard/en/01-executive-overview.png)](docs/dashboard/en/01-executive-overview.png)
 
 ### 2. Payroll Analytics
 
 From gross to net: 316.84 M gross, 96.18 M deductions and 220.66 M net, with the salary distribution and the spread by job title.
 
-[![Gross to net, salary distribution and spread by job title](docs/dashboard/02-payroll-analytics.png)](docs/dashboard/02-payroll-analytics.png)
+[![Gross to net, salary distribution and spread by job title](docs/dashboard/en/02-payroll-analytics.png)](docs/dashboard/en/02-payroll-analytics.png)
 
 ### 3. Workforce Analytics
 
 Age, tenure and hiring cohorts: 1,215 of the 1,802 employees are aged 25 to 34.
 
-[![Age bands, tenure, age pyramid and hiring cohorts](docs/dashboard/03-workforce-analytics.png)](docs/dashboard/03-workforce-analytics.png)
+[![Age bands, tenure, age pyramid and hiring cohorts](docs/dashboard/en/03-workforce-analytics.png)](docs/dashboard/en/03-workforce-analytics.png)
 
 ### 4. Data Quality
 
 The five rules and their result by department. In this fictional batch, all 1,802 rows are compliant.
 
-[![DQ01 to DQ05 checks and compliance matrix by department](docs/dashboard/04-data-quality.png)](docs/dashboard/04-data-quality.png)
+[![DQ01 to DQ05 checks and compliance matrix by department](docs/dashboard/en/04-data-quality.png)](docs/dashboard/en/04-data-quality.png)
 
 ### 5. Investigation
 
 The list of cases to correct and the matching payroll record. It is empty here because no row is in anomaly.
 
-[![Empty anomaly list and payroll record with no case selected](docs/dashboard/05-investigation.png)](docs/dashboard/05-investigation.png)
+[![Empty anomaly list and payroll record with no case selected](docs/dashboard/en/05-investigation.png)](docs/dashboard/en/05-investigation.png)
 
 ### 6. Governance
 
 The data path, the rules, the catalog of 13 fields and the access granted.
 
-[![Athena views, SPICE datasets, control rules, HR catalog and access rights](docs/dashboard/06-governance.png)](docs/dashboard/06-governance.png)
+[![Athena views, SPICE datasets, control rules, HR catalog and access rights](docs/dashboard/en/06-governance.png)](docs/dashboard/en/06-governance.png)
 
 ## Architecture
 
@@ -234,6 +234,7 @@ five rules on this batch. It does not prove that a real payroll would be correct
 ## The online dashboard
 
 - Four pages: summary, the 6 screens, controls, governance.
+- An FR | EN button switches the text, the figures and the six screenshots, without moving the page.
 - Clicking a department recomputes the summary indicators.
 - The six screenshots enlarge on click and can be browsed with the keyboard.
 - A simulator applies rules DQ01 to DQ05 to the amounts you enter.

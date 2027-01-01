@@ -22,7 +22,7 @@ SUITES = (
     ("QuickSight SPICE", ("quick_spice/tests.py",)),
     ("Sécurité de publication", ("tests/test_publication_rh.py",)),
 )
-MEDIAS = ("img/*.png", "img/*.jpg", "img/captures/*.webp", "video/*.jpg", "video/*.mp4")
+MEDIAS = ("img/*.png", "img/*.jpg", "img/captures/*.webp", "img/captures/en/*.webp", "video/*.jpg", "video/*.mp4")
 
 
 def verifier(r):
@@ -69,10 +69,11 @@ def empreintes():
 
 def vignettes():
     from PIL import Image
-    for p in sorted((RACINE / "docs/dashboard").glob("*.png")):
-        im = Image.open(p).convert("RGB")
-        im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS).save(
-            RACINE / "img/captures" / (p.stem + ".webp"), quality=90, method=6)
+    for langue in ("", "en"):
+        for p in sorted((RACINE / "docs/dashboard" / langue).glob("*.png")):
+            im = Image.open(p).convert("RGB")
+            im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS).save(
+                RACINE / "img/captures" / langue / (p.stem + ".webp"), quality=90, method=6)
 
 
 if __name__ == "__main__":

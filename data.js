@@ -291,7 +291,7 @@ window.DONNEES_RH = {
   ],
   [
    "Site et captures",
-   4
+   6
   ],
   [
    "Glue et dépendances",

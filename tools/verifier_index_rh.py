@@ -8,7 +8,7 @@ import re
 import subprocess
 import sys
 
-# Seules les six captures fictives relues sont autorisées.
+# Seules les captures fictives relues sont autorisées : six en français, six en anglais.
 CAPTURES = {
     "docs/dashboard/01-executive-overview.png": "b72d405a1f4092881bda8ad2131c345ac151e2a33fd6ac0df50de7a9f67d1796",
     "docs/dashboard/02-payroll-analytics.png": "2304af64f60d9d10a8efee65cbcd630a51c7a6a465885a2e4e9c5538d17c0127",
@@ -16,13 +16,19 @@ CAPTURES = {
     "docs/dashboard/04-data-quality.png": "debc40555f370c52fcb4141674c4b7cf145fe743219cd19ae89dbdaa5eaf17ef",
     "docs/dashboard/05-investigation.png": "a1316bbfaa4dcae0784d8e8f185e939084c892570ff04730b91417cb4f810b51",
     "docs/dashboard/06-governance.png": "5ddd7de92430efa13844b70d57c172d19f07ad6eb42aba5ec7b17a613ee93095",
+    "docs/dashboard/en/01-executive-overview.png": "5c6ed8672edbe823ac7f8f2644fe27edba4910eeedb2c631c15e65c1266af3f6",
+    "docs/dashboard/en/02-payroll-analytics.png": "f3c63b9a0ed0aae0c524971fc78f06a86d7b40c223a28be56407387c00e77271",
+    "docs/dashboard/en/03-workforce-analytics.png": "237dced436ba2ec96750c6803a4f890e42c4699e42df9aea3b4ab564f927a49f",
+    "docs/dashboard/en/04-data-quality.png": "039989" "922785cf3c7668aa7aca080c4cb1b472332d26df19028d7457f46edbaf",
+    "docs/dashboard/en/05-investigation.png": "7cc0d2cff9d564d4ad9c72f2bc244b37bf601629071af6b6c8dafbb03081ce78",
+    "docs/dashboard/en/06-governance.png": "fdcd4747a50d3cc16b90d45772d9795dcdf37cde88e005ab63b4865dc147c521",
 }
 
 # Pages du site : contenu contrôlé comme du code.
 PAGES = {"index.html", "video.html"}
 # Médias du site : seuls ceux dont l'empreinte est enregistrée après relecture passent.
 REGISTRE = "site_web/medias.json"
-MEDIAS = re.compile(r"(?:img/[a-z-]+\.(?:png|jpg)|img/captures/[a-z0-9-]+\.webp|video/[a-z-]+\.(?:jpg|mp4))")
+MEDIAS = re.compile(r"(?:img/[a-z-]+\.(?:png|jpg)|img/captures/(?:en/)?[a-z0-9-]+\.webp|video/[a-z-]+\.(?:jpg|mp4))")
 
 
 def git(*args):

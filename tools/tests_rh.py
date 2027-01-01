@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
     ("Catalogue, SQL et gouvernance", "tests", "test*.py", 9),
-    ("Site et captures", "tests", "test_site.py", 4),
+    ("Site et captures", "tests", "test_site.py", 6),
     ("Glue et lineage", "glue_vues", "tests_vues.py", 7),
     ("QuickSight SPICE", "quick_spice", "tests.py", 10),
     ("Sécurité de publication", "tests", "test_publication_rh.py", 5),

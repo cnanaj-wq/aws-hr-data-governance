@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>AWS RH Data Governance : qualité et gouvernance de la paie</title>
+<title data-tr-texte="[&quot;AWS RH Data Governance : qualité et gouvernance de la paie&quot;, &quot;AWS HR Data Governance: payroll quality and governance&quot;]">AWS RH Data Governance : qualité et gouvernance de la paie</title>
 <meta name="description" content="Contrôler chaque ligne de paie avant de présenter la masse salariale : Amazon Athena, AWS Glue et QuickSight. Six écrans, cinq règles à essayer et un catalogue de 13 champs. Données fictives.">
 <link rel="canonical" href="https://cnanaj-wq.github.io/aws-hr-data-governance/">
 <meta property="og:type" content="website">
@@ -21,25 +21,29 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="evitement" href="#contenu">Aller au contenu</a>
+<a class="evitement" href="#contenu" data-en="Skip to content">Aller au contenu</a>
 
 <header class="bandeau-titre">
   <div class="bandeau-titre__texte">
-    <h1>AWS RH Data Governance</h1>
-    <p>Vérifier la paie ligne par ligne avant de présenter la masse salariale · données fictives</p>
+    <h1 data-en="AWS HR Data Governance">AWS RH Data Governance</h1>
+    <p data-en="Check payroll row by row before presenting the total · fictional data">Vérifier la paie ligne par ligne avant de présenter la masse salariale · données fictives</p>
   </div>
-  <nav class="onglets" role="tablist" aria-label="Pages du démonstrateur">
-    <button role="tab" id="onglet-synthese" aria-controls="page-synthese" data-page="synthese">Synthèse</button>
-    <button role="tab" id="onglet-ecrans" aria-controls="page-ecrans" data-page="ecrans">Les 6 écrans</button>
-    <button role="tab" id="onglet-controles" aria-controls="page-controles" data-page="controles">Contrôles</button>
-    <button role="tab" id="onglet-gouvernance" aria-controls="page-gouvernance" data-page="gouvernance">Gouvernance</button>
+  <nav class="onglets" role="tablist" aria-label="Pages du démonstrateur" data-tr-aria-label="[&quot;Pages du démonstrateur&quot;, &quot;Demo pages&quot;]">
+    <button role="tab" id="onglet-synthese" aria-controls="page-synthese" data-page="synthese" data-en="Summary">Synthèse</button>
+    <button role="tab" id="onglet-ecrans" aria-controls="page-ecrans" data-page="ecrans" data-en="The 6 screens">Les 6 écrans</button>
+    <button role="tab" id="onglet-controles" aria-controls="page-controles" data-page="controles" data-en="Checks">Contrôles</button>
+    <button role="tab" id="onglet-gouvernance" aria-controls="page-gouvernance" data-page="gouvernance" data-en="Governance">Gouvernance</button>
   </nav>
+  <div class="langues" role="group" aria-label="Langue / Language">
+    <button type="button" data-langue="fr" lang="fr" aria-label="FR, français" aria-pressed="true">FR</button>
+    <button type="button" data-langue="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+  </div>
 </header>
 
 <div class="barre-selection" id="barre-selection" aria-live="polite" hidden>
-  <span class="barre-selection__titre">Sélection en cours</span>
+  <span class="barre-selection__titre" data-en="Current selection">Sélection en cours</span>
   <ul class="barre-selection__liste" id="liste-selection"></ul>
-  <button class="lien" id="tout-effacer" type="button">Tout effacer</button>
+  <button class="lien" id="tout-effacer" type="button" data-en="Clear all">Tout effacer</button>
 </div>
 
 <main id="contenu">
@@ -49,45 +53,51 @@
   <section class="page" id="page-synthese" role="tabpanel" aria-labelledby="onglet-synthese" tabindex="-1">
     <div class="page__tete">
       <div>
-        <h2>Peut-on présenter ces chiffres en comité de direction ?</h2>
-        <p class="sous-titre">Cliquez sur un département pour recalculer les indicateurs, comme dans QuickSight.</p>
+        <h2 data-en="Can we present these figures to the executive committee?">Peut-on présenter ces chiffres en comité de direction ?</h2>
+        <p class="sous-titre" data-en="A payroll demonstrator: the need, the checks and the decision they support.">Un démonstrateur de paie : le besoin, les contrôles et la décision qu'ils permettent.</p>
       </div>
       <div class="liens">
-        <a class="bouton-secondaire" href="video.html">Voir la vidéo</a>
-        <a class="bouton-secondaire" href="https://github.com/cnanaj-wq/aws-hr-data-governance">Voir le code sur GitHub</a>
+        <a class="bouton-secondaire" href="video.html" data-en="Watch the video">Voir la vidéo</a>
+        <a class="bouton-secondaire" href="https://github.com/cnanaj-wq/aws-hr-data-governance" data-en="View the code on GitHub">Voir le code sur GitHub</a>
       </div>
+    </div>
+    <div class="leviers" id="besoin">
+      <article class="carte levier"><h3 data-en="The need">Le besoin</h3><p data-en="A payroll total can look right and still hide two errors that cancel out. It needs checking before it reaches management.">Un total de paie peut sembler juste et cacher deux erreurs qui se compensent. Il faut le vérifier avant de le présenter.</p></article>
+      <article class="carte levier"><h3 data-en="The answer">La réponse</h3><p data-en="Five rules check every payroll row. Each row gets a single code: compliant, or the reason it needs attention.">Cinq règles contrôlent chaque ligne de paie. Chaque ligne reçoit un seul code : conforme, ou le motif à examiner.</p></article>
+      <article class="carte levier"><h3 data-en="The decision">La décision</h3><p data-en="Management knows whether the figures can be presented. Payroll knows which row to correct, and why.">La direction sait si les chiffres sont présentables. La paie sait quelle ligne corriger, et pourquoi.</p></article>
     </div>
     <div class="kpis" id="kpis-synthese"></div>
     <p class="info" id="bandeau-synthese"></p>
 
-    <h3 class="titre-bloc">Le tableau de bord QuickSight, écran par écran</h3>
+    <h3 class="titre-bloc" data-en="The QuickSight dashboard, screen by screen">Le tableau de bord QuickSight, écran par écran</h3>
     <div class="captures captures--bande" id="bande"></div>
+
+    <h3 class="titre-bloc" data-en="Three users, three decisions">Trois utilisateurs, trois décisions</h3>
+    <div class="leviers" id="leviers"></div>
 
     <div class="grille-2">
       <article class="carte">
-        <h3>Quels départements pèsent le plus ?</h3>
+        <h3 data-en="Which departments weigh the most?">Quels départements pèsent le plus ?</h3>
         <p class="sous-titre" id="st-departements"></p>
         <div class="graphe" id="g-departements"></div>
       </article>
       <article class="carte">
-        <h3>Le brut, les déductions et le net se rejoignent-ils ?</h3>
-        <p class="sous-titre">Brut moins déductions égale net enregistré, en unités monétaires (UM)</p>
+        <h3 data-en="Do gross pay, deductions and net pay reconcile?">Le brut, les déductions et le net se rejoignent-ils ?</h3>
+        <p class="sous-titre" data-en="Gross pay minus deductions equals recorded net pay, in currency units (CU)">Brut moins déductions égale net enregistré, en unités monétaires (UM)</p>
         <div class="graphe" id="g-net"></div>
-        <h3 class="titre-bloc">Comment se répartissent les salaires bruts ?</h3>
-        <p class="sous-titre">Nombre de lignes par tranche, sur tout le périmètre · hors sélection</p>
+        <h3 class="titre-bloc" data-en="How is gross pay distributed?">Comment se répartissent les salaires bruts ?</h3>
+        <p class="sous-titre" data-en="Number of records per band, full scope · ignores the selection">Nombre de lignes par tranche, sur tout le périmètre · hors sélection</p>
         <div class="graphe" id="g-tranches"></div>
       </article>
     </div>
-    <h3 class="titre-bloc">Trois utilisateurs, trois décisions</h3>
-    <div class="leviers" id="leviers"></div>
   </section>
 
   <!-- 2. Les six écrans -->
   <section class="page" id="page-ecrans" role="tabpanel" aria-labelledby="onglet-ecrans" tabindex="-1" hidden>
     <div class="page__tete">
       <div>
-        <h2>Les six écrans du tableau de bord QuickSight</h2>
-        <p class="sous-titre">Captures du tableau de bord Paie RH V2, données fictives. Cliquez sur une image pour l'agrandir, puis passez de l'une à l'autre avec les flèches du clavier.</p>
+        <h2 data-en="The six screens of the QuickSight dashboard">Les six écrans du tableau de bord QuickSight</h2>
+        <p class="sous-titre" data-en="Screenshots of the HR payroll dashboard V2, fictional data. Click an image to enlarge it, then use the arrow keys to move between screens.">Captures du tableau de bord Paie RH V2, données fictives. Cliquez sur une image pour l'agrandir, puis passez de l'une à l'autre avec les flèches du clavier.</p>
       </div>
     </div>
     <div class="captures" id="galerie"></div>
@@ -97,42 +107,42 @@
   <section class="page" id="page-controles" role="tabpanel" aria-labelledby="onglet-controles" tabindex="-1" hidden>
     <div class="page__tete">
       <div>
-        <h2>Que vérifie-t-on sur chaque ligne de paie ?</h2>
-        <p class="sous-titre">Les cinq règles de la vue Athena, rejouées dans votre navigateur. Rien n'est envoyé.</p>
+        <h2 data-en="What do we check on every payroll row?">Que vérifie-t-on sur chaque ligne de paie ?</h2>
+        <p class="sous-titre" data-en="The five rules of the Athena view, replayed in your browser. Nothing is sent.">Les cinq règles de la vue Athena, rejouées dans votre navigateur. Rien n'est envoyé.</p>
       </div>
     </div>
     <div class="kpis kpis--3" id="kpis-controles"></div>
     <div class="grille-2">
       <article class="carte">
-        <h3>Essayez une ligne de paie</h3>
-        <p class="sous-titre">Laissez un champ vide pour simuler un montant absent.</p>
+        <h3 data-en="Try a payroll row">Essayez une ligne de paie</h3>
+        <p class="sous-titre" data-en="Leave a field empty to simulate a missing amount.">Laissez un champ vide pour simuler un montant absent.</p>
         <div class="essai">
-          <label>Brut <input id="e-brut" inputmode="decimal" autocomplete="off" value="100"></label>
-          <label>Déductions <input id="e-deduction" inputmode="decimal" autocomplete="off" value="20"></label>
-          <label>Net enregistré <input id="e-net" inputmode="decimal" autocomplete="off" value="79,98"></label>
+          <label><span data-en="Gross pay">Brut</span> <input id="e-brut" inputmode="decimal" autocomplete="off" value="100"></label>
+          <label><span data-en="Deductions">Déductions</span> <input id="e-deduction" inputmode="decimal" autocomplete="off" value="20"></label>
+          <label><span data-en="Recorded net pay">Net enregistré</span> <input id="e-net" inputmode="decimal" autocomplete="off" value="79,98"></label>
         </div>
         <div class="exemples" id="exemples"></div>
         <div class="verdict" id="verdict" aria-live="polite"></div>
       </article>
       <article class="carte">
-        <h3>La première règle vérifiée l'emporte</h3>
-        <p class="sous-titre">Chaque ligne reçoit un seul code : aucune anomalie n'est comptée deux fois.</p>
+        <h3 data-en="The first matching rule wins">La première règle vérifiée l'emporte</h3>
+        <p class="sous-titre" data-en="Each row gets a single code: no exception is counted twice.">Chaque ligne reçoit un seul code : aucune anomalie n'est comptée deux fois.</p>
         <ol class="regles" id="regles"></ol>
       </article>
     </div>
     <div class="grille-2">
       <article class="carte">
-        <h3>Le jeu de test attend un code précis</h3>
-        <p class="sous-titre">Sept lignes synthétiques, vérifiées à chaque envoi du code</p>
+        <h3 data-en="The test set expects an exact code">Le jeu de test attend un code précis</h3>
+        <p class="sous-titre" data-en="Seven synthetic rows, checked on every push">Sept lignes synthétiques, vérifiées à chaque envoi du code</p>
         <div class="defilement-tableau"><table class="tableau" id="t-jeu"></table></div>
       </article>
       <article class="carte">
-        <h3>Pourquoi ne pas faire la moyenne des taux ?</h3>
-        <p class="sous-titre">Taux de conformité du même jeu de test, calculé de deux façons</p>
+        <h3 data-en="Why not average the rates?">Pourquoi ne pas faire la moyenne des taux ?</h3>
+        <p class="sous-titre" data-en="Pass rate of the same test set, calculated two ways">Taux de conformité du même jeu de test, calculé de deux façons</p>
         <div class="graphe" id="g-taux"></div>
-        <p class="note">Le département A compte six lignes, dont une conforme (16,67 %). La septième ligne, sans département, est conforme (100 %). La moyenne simple donne le même poids aux deux. Le tableau de bord divise donc les lignes conformes par les lignes contrôlées.</p>
-        <h3 class="titre-bloc">Un écart total nul ne prouve rien</h3>
-        <p class="sous-titre">Exemple : + 20 dans un département, − 20 dans un autre</p>
+        <p class="note" data-en="Department A has six rows, one of them compliant (16.67%). The seventh row has no department and is compliant (100%). A simple average gives both the same weight. The dashboard therefore divides compliant rows by checked rows.">Le département A compte six lignes, dont une conforme (16,67 %). La septième ligne, sans département, est conforme (100 %). La moyenne simple donne le même poids aux deux. Le tableau de bord divise donc les lignes conformes par les lignes contrôlées.</p>
+        <h3 class="titre-bloc" data-en="A zero total difference proves nothing">Un écart total nul ne prouve rien</h3>
+        <p class="sous-titre" data-en="Example: +20 in one department, −20 in another">Exemple : + 20 dans un département, − 20 dans un autre</p>
         <div class="graphe" id="g-compense"></div>
       </article>
     </div>
@@ -142,46 +152,46 @@
   <section class="page" id="page-gouvernance" role="tabpanel" aria-labelledby="onglet-gouvernance" tabindex="-1" hidden>
     <div class="page__tete">
       <div>
-        <h2>D'où viennent les indicateurs, et qui peut les voir ?</h2>
-        <p class="sous-titre">Catalogue, dépendances, accès et tests · cette page ne dépend pas de la sélection</p>
+        <h2 data-en="Where do the metrics come from, and who can see them?">D'où viennent les indicateurs, et qui peut les voir ?</h2>
+        <p class="sous-titre" data-en="Catalog, lineage, access and tests · this page ignores the selection">Catalogue, dépendances, accès et tests · cette page ne dépend pas de la sélection</p>
       </div>
     </div>
     <div class="kpis" id="kpis-gouvernance"></div>
     <article class="carte">
-      <h3>De la source à l'indicateur</h3>
-      <p class="sous-titre">AWS Glue décrit les champs et leurs dépendances. Athena exécute les contrôles et les agrégations.</p>
+      <h3 data-en="From source to metric">De la source à l'indicateur</h3>
+      <p class="sous-titre" data-en="AWS Glue describes the fields and their lineage. Athena runs the checks and the aggregations.">AWS Glue décrit les champs et leurs dépendances. Athena exécute les contrôles et les agrégations.</p>
       <ol class="chaine">
-        <li><strong>Amazon S3</strong><span>Fichier de paie, 13 colonnes</span></li>
-        <li><strong>Athena, détail</strong><span>vw_salary_data_quality : une ligne par enregistrement, un code de contrôle</span></li>
-        <li><strong>Athena, synthèse</strong><span>vw_department_performance : une ligne par département</span></li>
-        <li><strong>SPICE</strong><span>Deux jeux séparés, pour ne pas répéter les montants</span></li>
-        <li><strong>QuickSight</strong><span>Six feuilles</span></li>
+        <li><strong>Amazon S3</strong><span data-en="Payroll file, 13 columns">Fichier de paie, 13 colonnes</span></li>
+        <li><strong data-en="Athena, detail">Athena, détail</strong><span data-en="vw_salary_data_quality: one row per record, one check code">vw_salary_data_quality : une ligne par enregistrement, un code de contrôle</span></li>
+        <li><strong data-en="Athena, summary">Athena, synthèse</strong><span data-en="vw_department_performance: one row per department">vw_department_performance : une ligne par département</span></li>
+        <li><strong>SPICE</strong><span data-en="Two separate datasets, so amounts are never repeated">Deux jeux séparés, pour ne pas répéter les montants</span></li>
+        <li><strong>QuickSight</strong><span data-en="Six sheets">Six feuilles</span></li>
       </ol>
       <div class="defilement-tableau"><table class="tableau" id="t-datasets"></table></div>
     </article>
     <article class="carte">
       <div class="carte__tete">
         <div>
-          <h3>Que signifie chaque champ ?</h3>
+          <h3 data-en="What does each field mean?">Que signifie chaque champ ?</h3>
           <p class="sous-titre" id="compte-champs"></p>
         </div>
         <label class="recherche">
-          <span class="visuellement-cache">Rechercher un champ</span>
-          <input type="search" id="recherche" placeholder="Rechercher un champ" autocomplete="off">
+          <span class="visuellement-cache" data-en="Find a field">Rechercher un champ</span>
+          <input type="search" id="recherche" placeholder="Rechercher un champ" data-tr-placeholder="[&quot;Rechercher un champ&quot;, &quot;Find a field&quot;]" autocomplete="off">
         </label>
       </div>
       <div class="defilement-tableau"><table class="tableau" id="t-champs"></table></div>
     </article>
     <div class="grille-2">
       <article class="carte">
-        <h3>Qui a accès au tableau de bord ?</h3>
-        <p class="sous-titre">Accès ouverts dans QuickSight, relevés au déploiement</p>
+        <h3 data-en="Who can access the dashboard?">Qui a accès au tableau de bord ?</h3>
+        <p class="sous-titre" data-en="Access granted in QuickSight, recorded at deployment">Accès ouverts dans QuickSight, relevés au déploiement</p>
         <div class="defilement-tableau"><table class="tableau" id="t-acces"></table></div>
-        <p class="note">Le parcours managers, sans montants et filtré par département, est décrit dans l'architecture cible. Il n'est pas encore construit.</p>
+        <p class="note" data-en="The manager view, without amounts and filtered by department, is described in the target architecture. It is not built yet.">Le parcours managers, sans montants et filtré par département, est décrit dans l'architecture cible. Il n'est pas encore construit.</p>
       </article>
       <article class="carte">
-        <h3>Quels tests protègent le projet ?</h3>
-        <p class="sous-titre">Exécutés hors ligne, sans compte AWS, à chaque envoi du code</p>
+        <h3 data-en="Which tests protect the project?">Quels tests protègent le projet ?</h3>
+        <p class="sous-titre" data-en="Run offline, without an AWS account, on every push">Exécutés hors ligne, sans compte AWS, à chaque envoi du code</p>
         <div class="defilement-tableau"><table class="tableau" id="t-tests"></table></div>
       </article>
     </div>
@@ -189,8 +199,8 @@
 </main>
 
 <footer class="pied">
-  <p>Version web du projet. Les chiffres sont relevés sur les captures QuickSight, et les règles reprennent la vue Athena du dépôt.</p>
-  <p>Données fictives, montants en unités monétaires · Cédric NANA, consultant Data Analytics · <a href="https://cnanaj-wq.github.io/">Tous mes projets</a></p>
+  <p data-en="Web version of the project. Figures are taken from the QuickSight screenshots, and the rules mirror the Athena view in the repository.">Version web du projet. Les chiffres sont relevés sur les captures QuickSight, et les règles reprennent la vue Athena du dépôt.</p>
+  <p data-en="Fictional data, amounts in currency units · Cédric NANA, Data Analytics consultant · <a href=&quot;https://cnanaj-wq.github.io/&quot;>All my projects</a>">Données fictives, montants en unités monétaires · Cédric NANA, consultant Data Analytics · <a href="https://cnanaj-wq.github.io/">Tous mes projets</a></p>
 </footer>
 
 <dialog class="visionneuse" id="visionneuse" aria-labelledby="visionneuse-titre">
@@ -200,17 +210,22 @@
       <p id="visionneuse-legende"></p>
     </div>
     <div class="visionneuse__outils">
-      <button class="bouton-secondaire" type="button" id="v-zoom" aria-pressed="false">Agrandir</button>
-      <button class="bouton-secondaire" type="button" id="v-avant" aria-label="Écran précédent">‹</button>
-      <button class="bouton-secondaire" type="button" id="v-apres" aria-label="Écran suivant">›</button>
-      <button class="bouton-secondaire" type="button" id="v-fermer" aria-label="Fermer">×</button>
+      <div class="langues" role="group" aria-label="Langue / Language">
+        <button type="button" data-langue="fr" lang="fr" aria-label="FR, français" aria-pressed="true">FR</button>
+        <button type="button" data-langue="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+      </div>
+      <button class="bouton-secondaire" type="button" id="v-zoom" aria-pressed="false" data-en="Zoom in">Agrandir</button>
+      <button class="bouton-secondaire" type="button" id="v-avant" aria-label="Écran précédent" data-tr-aria-label="[&quot;Écran précédent&quot;, &quot;Previous screen&quot;]">‹</button>
+      <button class="bouton-secondaire" type="button" id="v-apres" aria-label="Écran suivant" data-tr-aria-label="[&quot;Écran suivant&quot;, &quot;Next screen&quot;]">›</button>
+      <button class="bouton-secondaire" type="button" id="v-fermer" aria-label="Fermer" data-tr-aria-label="[&quot;Fermer&quot;, &quot;Close&quot;]">×</button>
     </div>
   </div>
-  <div class="visionneuse__zone" id="v-zone" tabindex="0" role="region" aria-label="Capture agrandie, défilable">
+  <div class="visionneuse__zone" id="v-zone" tabindex="0" role="region" aria-label="Capture agrandie, défilable" data-tr-aria-label="[&quot;Capture agrandie, défilable&quot;, &quot;Enlarged screenshot, scrollable&quot;]">
     <img id="v-image" src="docs/dashboard/01-executive-overview.png" alt="">
   </div>
 </dialog>
 
+<script src="langue.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

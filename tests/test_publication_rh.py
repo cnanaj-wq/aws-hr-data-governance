@@ -34,10 +34,10 @@ class PublicationRH(unittest.TestCase):
         from pathlib import Path
         from tools.verifier_index_rh import CAPTURES
         root = Path(__file__).resolve().parents[1]
-        self.assertEqual(len(CAPTURES), 6)
+        self.assertEqual(len(CAPTURES), 12)
         for path in CAPTURES:
             data = (root / path).read_bytes()
             self.assertIsNone(controle(path, data))
             self.assertTrue(controle(path, data + b"x"))
             self.assertTrue(controle("capture.webp", data))
-            self.assertIn("](" + path + ")", (root / "README.md").read_text("utf-8"))
+            self.assertIn("](" + path + ")", (root / ("README.en.md" if "/en/" in path else "README.md")).read_text("utf-8"))

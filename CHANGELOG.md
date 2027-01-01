@@ -8,7 +8,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - Site GitHub Pages : synthèse, galerie des six écrans, simulateur des règles et gouvernance.
 - Vidéo de 45 secondes et sa page de lecture.
 - README en français et en anglais, schémas Excalidraw modifiables.
-- Quatre tests du site et des captures, soit 35 tests au total.
+- Site et captures en français et en anglais, avec une bascule FR | EN qui ne déplace aucun élément.
+- Six tests du site et des captures, soit 37 tests au total.
 - Licence MIT, guide de contribution, politique de sécurité et modèles d'issue et de pull request.
 
 ### Modifié

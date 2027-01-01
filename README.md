@@ -49,7 +49,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe tools/tests_rh.py
 ```
 
-Le bilan affiche cinq suites et 35 tests, tous « OK ». DuckDB exécute les vues Athena sur un petit jeu de test.
+Le bilan affiche cinq suites et 37 tests, tous « OK ». DuckDB exécute les vues Athena sur un petit jeu de test.
 
 ## Choisis ta prochaine étape
 
@@ -103,7 +103,7 @@ Le point de départ : 1 802 lignes de paie fictives, 154 départements et 316,84
 | Datasets SPICE | 2 |
 | Règles de contrôle | 5 |
 | Champs documentés | 13 |
-| Tests hors ligne | 35 |
+| Tests hors ligne | 37 |
 
 Autour de la chaîne, des garanties de confiance :
 
@@ -244,6 +244,7 @@ concerne les cinq règles sur ce lot. Elle ne prouve pas qu'une paie réelle ser
 ## Le dashboard en ligne
 
 - Quatre pages : Synthèse, Les 6 écrans, Contrôles, Gouvernance.
+- Un bouton FR | EN bascule les textes, les chiffres et les six captures, sans déplacer la page.
 - Un clic sur un département recalcule les indicateurs de la synthèse.
 - Les six captures s'agrandissent au clic et se parcourent au clavier.
 - Un simulateur applique les règles DQ01 à DQ05 aux montants saisis.
